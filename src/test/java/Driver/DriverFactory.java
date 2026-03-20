@@ -15,10 +15,10 @@ public class DriverFactory {
             WebDriver webDriver;
             WebDriverManager.chromedriver().setup();
             ChromeOptions options = new ChromeOptions();
-            options.addArguments("--headless");
+            options.addArguments("--headless=new");
             options.addArguments("--disable-gpu");
             options.addArguments("--no-sandbox");
-            options.addArguments("--single-process");
+            options.addArguments("--disable-dev-shm-usage");
             webDriver = new ChromeDriver();
             webDriver.manage().timeouts().implicitlyWait(15, TimeUnit.SECONDS);
             driverLocal.set(webDriver);
