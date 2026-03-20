@@ -18,6 +18,7 @@ public class DriverFactory {
             options.addArguments("--headless=new");
             options.addArguments("--disable-gpu");
             options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
             webDriver = new ChromeDriver();
             webDriver.manage().timeouts().implicitlyWait(15, TimeUnit.SECONDS);
             driverLocal.set(webDriver);
