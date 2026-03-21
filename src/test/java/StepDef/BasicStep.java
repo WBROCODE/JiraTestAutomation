@@ -14,9 +14,12 @@ public class BasicStep {
     private Response response;
     private BaseApi BApi = new BaseApi();
 
-    @Given("I send a GET request to {string}")
-    public void i_send_a_get_request(String endpoint) {
+    @Given("I send a GET request to {string} as {string} with {string}")
+    public void i_send_get_request_with_basic_auth(String endpoint, String username, String password)  {
         response = BApi.requestSpec
+                .auth()
+                .preemptive()
+                .basic(username, password)
                 .when()
                 .get(endpoint);
     }
