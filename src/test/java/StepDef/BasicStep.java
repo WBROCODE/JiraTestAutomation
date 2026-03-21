@@ -26,7 +26,7 @@ public class BasicStep {
 
     @Then("the response status should be valid")
     public void the_response_status_should_be() {
-        Assert.assertEquals(response.getStatusCode(), 401);
+        Assert.assertEquals(response.getStatusCode(), 200);
     }
 
     private WebDriver driver;
