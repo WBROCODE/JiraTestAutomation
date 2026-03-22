@@ -2,7 +2,7 @@
 Feature: Basic
 
   Scenario: Verify Jira API is reachable
-    Given I send a GET request to "/rest/api/2/myself" as "TEST" with "TEST"
+    Given I send a GET request to "/rest/api/3/myself" as "TEST" with "TEST"
     Then the response status should be valid
 
   Scenario: Open Jira login page
