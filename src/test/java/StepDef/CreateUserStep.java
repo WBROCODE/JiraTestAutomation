@@ -15,7 +15,8 @@ public class CreateUserStep {
 
     @Given("I visit the jira login page")
     public void visitLogin(){
-        DriverFactory.getDriver().get("http://localhost:8080");
+        String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
+        DriverFactory.getDriver().get(baseUrl);
     }
 
     @When("I login with username {string} and password {string}")
