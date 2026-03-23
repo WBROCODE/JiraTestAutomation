@@ -5,6 +5,7 @@ import org.testng.annotations.DataProvider;
 @CucumberOptions(
         features = "classpath:features",
         glue = "StepDef",
+        tags = "@userManagement",
         plugin = {"pretty"}
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
