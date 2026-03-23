@@ -5,13 +5,13 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class LoginPage extends BasePage{
-    @FindBy(name = "os_username")
+    @FindBy(name = "username")
     private WebElement usernameInput;
 
-    @FindBy(name = "os_password")
+    @FindBy(name = "password")
     private WebElement passwordInput;
 
-    @FindBy(id = "login")
+    @FindBy(id = "login-button")
     private WebElement loginBtn;
 
     public void login(String username, String password){

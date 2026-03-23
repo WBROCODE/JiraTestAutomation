@@ -1,31 +1,38 @@
 package StepDef;
 
 import Driver.DriverFactory;
-import Page.DashboardPage;
+import Page.DefaultDashboardPage;
+import Page.LoggedinDashboardPage;
 import Page.LoginPage;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
-import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
 
 public class CreateUserStep {
     private LoginPage loginPage = new LoginPage();
-    private DashboardPage dashboardPage = new DashboardPage();
+    private DefaultDashboardPage defaultDashboardPage = new DefaultDashboardPage();
+    private LoggedinDashboardPage loggedinDashboardPage = new LoggedinDashboardPage();
 
-    @Given("I visit the jira login page")
+    @Given("I visit the jira page")
     public void visitLogin(){
         String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
         DriverFactory.getDriver().get(baseUrl);
     }
 
-    @When("I login with username {string} and password {string}")
+    @When("I click on Log In button")
+    public void clickLoginButton(){
+        defaultDashboardPage.clickLoginBtn();
+    }
+
+    @And("I login with username {string} and password {string}")
     public void login(String username, String password){
         loginPage.login(username, password);
     }
 
-    @Then("I should be logged in and see the header {string}")
-    public void testLoggedIn(String header){
-        assertEquals(dashboardPage.getDashboardText(), header);
+    @Then("I should be logged in and see my avatar")
+    public void testLoggedIn(){
+        assertTrue(loggedinDashboardPage.isAvatarDisplayed());
     }
 }
