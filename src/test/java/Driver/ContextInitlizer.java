@@ -43,10 +43,31 @@ public class ContextInitlizer {
         System.out.println("Attempt initlize user");
         Response re = Uapi.createUser(timestamped_username,password,email,current_user,current_pass);
         System.out.println(re.asPrettyString());
-        re.then().statusCode(201);
+        cont.set("lastRes", re);
         cont.set(name,timestamped_username);
         cont.set(name+password,password);
         System.out.println("Initialized user with "+timestamped_username + "and password " + password + " in senario context");
+    }
+
+    public void setUser(String name, String current_user,String current_pass){
+        System.out.println("Attempt update user");
+        Response re = Uapi.deactivateUser(name,current_user,current_pass);
+        System.out.println(re.asPrettyString());
+        cont.set("lastRes", re);
+    }
+
+    public void userLogin(String name, String password){
+        System.out.println("Attempt login user");
+        Response re = Uapi.userLogin(name,password);
+        System.out.println(re.asPrettyString());
+        cont.set("lastRes", re);
+    }
+
+    public void getInactiveUsers(String name, String current_user,String current_pass){
+        System.out.println("Attempt get user");
+        Response re = Uapi.getInactiveUsers(name,current_user,current_pass);
+        System.out.println(re.asPrettyString());
+        cont.set("lastRes", re);
     }
 
     public void InitlizedGroup(String groupName){

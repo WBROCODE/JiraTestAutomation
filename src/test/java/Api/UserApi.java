@@ -1,6 +1,7 @@
 package Api;
 
 
+import Entity.User;
 import io.restassured.response.Response;
 
 import java.util.HashMap;
@@ -28,5 +29,39 @@ public class UserApi extends BaseApi{
                 .when()
                 .post();
         return re;
+    }
+
+    public Response deactivateUser(String username, String currentUser, String currentPass){
+        Map<String, Object> body = new HashMap<>();
+        body.put("active", false);
+        Response re = given(requestSpec)
+                .queryParam("username", username)
+                .body(body)
+                .auth()
+                .preemptive()
+                .basic(currentUser, currentPass)
+                .when()
+                .put();
+        return re;
+    }
+
+    public Response userLogin(String username, String password){
+        return given(requestSpec)
+                .auth()
+                .preemptive()
+                .basic(username, password)
+                .when()
+                .get();
+    }
+
+    public Response getInactiveUsers(String username, String currentUser, String currentPass){
+        return given(requestSpec)
+                .queryParam("username", username)
+                .queryParam("includeInactive", true)
+                .auth()
+                .preemptive()
+                .basic(currentUser, currentPass)
+                .when()
+                .get("/search");
     }
 }

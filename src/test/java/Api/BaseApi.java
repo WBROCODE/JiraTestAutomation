@@ -14,8 +14,6 @@ public class BaseApi {
             .baseUri(System.getProperty("baseUrl", "http://localhost:8080"))
             .contentType(ContentType.JSON);
 
-
-
     public ResponseSpecification responseSpec = given().then()
             .response()
             .time(Matchers.lessThan(10L), TimeUnit.SECONDS);
