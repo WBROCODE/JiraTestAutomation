@@ -42,6 +42,18 @@ public class IssueApi extends BaseApi{
     }
 
 
+    public Response getIssue(String issueKey,
+                             String currentUser, String currentPass) {
+        Response re = given(requestSpec)
+                .auth()
+                .preemptive()
+                .basic(currentUser, currentPass)
+                .pathParam("key", issueKey)
+                .when()
+                .get("/{key}");
+        return re;
+    }
+
     public Response getTransitions(String issueKey,
                                    String currentUser, String currentPass) {
 

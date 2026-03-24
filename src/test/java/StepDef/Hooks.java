@@ -6,7 +6,7 @@ import io.cucumber.java.After;
 // clean up browser after each scenario to avoid state leaking
 public class Hooks {
 
-    @After
+    @After("@groupManagement or @workflowManagement")
     public void tearDown() {
         DriverFactory.teardown();
     }
