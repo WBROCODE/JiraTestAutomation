@@ -22,7 +22,17 @@ public class Hooks {
     }
 
     @Before("@RequireRegularUser")
-    public void Setup(){
+    public void Setup_User(){
         init.InitlizeUser("r_user","pass","TEST@TEST");
+    }
+
+    @Before("@RequirePermissionScheme")
+    public void Setup_PermissionScheme(){
+        init.initlizePermissionScheme("r_schema","test");
+    }
+
+    @Before("@RequireRole")
+    public void Setup_Role(){
+        init.InitlizeRole("r_role","test");
     }
 }
