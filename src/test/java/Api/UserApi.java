@@ -1,7 +1,6 @@
 package Api;
 
 
-import Entity.User;
 import io.restassured.response.Response;
 
 import java.util.HashMap;
