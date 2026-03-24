@@ -2,7 +2,7 @@
 Feature: Group API Testing
 
   Scenario: Create group successfully
-    Given I create a group with name "apiGroup"
+    Given I create a group named "apiGroup" by API
     Then the group api response status code should be 201
     And the response should contain the created group name
 
@@ -34,7 +34,7 @@ Feature: Group API Testing
     Then the group api response status code should be 404
 
   Scenario: Create duplicate group
-    Given I create a group with name "dupGroup" and save as first
+    Given I create a group with name "dupGroup" by group API and save as first
     And the first group creation response status code should be 201
-    When I create another group with the same name "dupGroup"
+    When I create another group with the same name "dupGroup" by group API
     Then the group api response status code should be 400

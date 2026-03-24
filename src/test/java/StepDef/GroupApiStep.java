@@ -40,7 +40,7 @@ public class GroupApiStep {
 
     // ===================== Create Group =====================
 
-    @Given("I create a group with name {string}")
+    @Given("I create a group named {string} by API")
     public void createGroup(String groupName) {
         String timestampedName = groupName.isEmpty() ? groupName : groupName + System.currentTimeMillis() % 100000;
         response = groupApi.createGroup(timestampedName, adminUser, adminPass);
@@ -51,7 +51,7 @@ public class GroupApiStep {
         }
     }
 
-    @Given("I create a group with name {string} and save as first")
+    @Given("I create a group with name {string} by group API and save as first")
     public void createGroupAndSaveAsFirst(String groupName) {
         String timestampedName = groupName + System.currentTimeMillis() % 100000;
         firstResponse = groupApi.createGroup(timestampedName, adminUser, adminPass);
@@ -63,7 +63,7 @@ public class GroupApiStep {
         Assert.assertEquals(firstResponse.getStatusCode(), statusCode);
     }
 
-    @When("I create another group with the same name {string}")
+    @When("I create another group with the same name {string} by group API")
     public void createDuplicateGroup(String groupName) {
         String existingName = firstResponse.jsonPath().getString("name");
         response = groupApi.createGroup(existingName, adminUser, adminPass);
