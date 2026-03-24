@@ -62,4 +62,20 @@ public class ProjectApi extends BaseApi{
                 .post("/{projectKey}/role/{roleId}");
         return re;
     }
+
+    public Response getUsersInRole(String projectKey,
+                                   String roleId,
+                                   String currentUser,
+                                   String currentPass) {
+
+        Response re = given(requestSpec)
+                .auth()
+                .preemptive()
+                .basic(currentUser, currentPass)
+                .pathParam("projectKey", projectKey)
+                .pathParam("roleId", roleId)
+                .when()
+                .get("/{projectKey}/role/{roleId}");
+        return re;
+    }
 }
