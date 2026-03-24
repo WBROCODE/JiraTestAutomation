@@ -13,6 +13,7 @@ For example "mvn clean test -Dcucumber.filter.tags=@env -DbaseUrl=http://jira:80
 - `@roleApi` - Role API tests (POST /api/2/role)
 - `@projectRoleApi` - Project role API tests (POST/GET /api/2/project, POST/GET /api/2/project/{key}/role/{id})
 - `@workflowManagement` - Workflow management UI tests (create workflow, board columns, issue transitions)
+- `@groupApi` - Group API tests (POST /api/2/group/user, GET /api/2/group/member, POST /api/2/group)
 
 ### Run specific tests
 
