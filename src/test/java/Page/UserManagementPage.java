@@ -2,11 +2,13 @@ package Page;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class UserManagementPage extends BasePage{
@@ -55,14 +57,18 @@ public class UserManagementPage extends BasePage{
     }
 
     public boolean matchFirstUserName(String expectedUsername) {
-        List<WebElement> users = wait.until(
-                ExpectedConditions.refreshed(
-                        ExpectedConditions.numberOfElementsToBeMoreThan(
-                                By.xpath("//span[contains(@class,'username')]"), 0
-                        )
-                )
-        );
-
+        List<WebElement> users = new ArrayList<>();
+        try {
+            users = wait.until(
+                    ExpectedConditions.refreshed(
+                            ExpectedConditions.numberOfElementsToBeMoreThan(
+                                    By.xpath("//span[contains(@class,'username')]"), 0
+                            )
+                    )
+            );
+        } catch (TimeoutException e) {
+            System.out.println(driver.getCurrentUrl());
+        }
         for (WebElement user : users) {
             System.out.println(user.getText().trim());
         }
