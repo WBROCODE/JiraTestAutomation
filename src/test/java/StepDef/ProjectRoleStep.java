@@ -1,6 +1,5 @@
 package StepDef;
 
-import Driver.DriverFactory;
 import Page.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -11,49 +10,20 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
 public class ProjectRoleStep {
-    private LoggedinDashboardPage loggedinDashboardPage = new LoggedinDashboardPage();
-    private AdministratorAccessPage administratorAccessPage = new AdministratorAccessPage();
-    private AdministrationPage administrationPage = new AdministrationPage();
-    private ProjectRolePage projectRolePage = new ProjectRolePage();
+    private final LoggedinDashboardPage loggedinDashboardPage = new LoggedinDashboardPage();
+    private final AdministratorAccessPage administratorAccessPage = new AdministratorAccessPage();
+    private final AdministrationPage administrationPage = new AdministrationPage();
+    private final ProjectRolePage projectRolePage = new ProjectRolePage();
+    private final UsersAndRolesPage usersAndRolesPage = new UsersAndRolesPage();
 
-    @When("I click on Administration button")
-    public void clickOnAdministrationButton(){
+    // ----- Create project roles -----
+    @Given("I am on the Project Roles page using password {string} to get passed the web sudo")
+    public void navigateProjectRolesPage(String password){
         loggedinDashboardPage.clickAdminBtn();
-    }
-
-    @And("I click on System from dropdown menu")
-    public void clickOnSystem(){
         loggedinDashboardPage.clickAdminSystemBtn();
-    }
-
-    @Then("I should see an Administrator Access Page")
-    public void administratorAccessPageView(){
-        assertEquals(administratorAccessPage.getHeader(), "Administrator Access");
-    }
-
-    @When("I input my password {string} to access an administrative function")
-    public void inputPasswordForAdminFunc(String password){
         administratorAccessPage.setPasswordInput(password);
-    }
-
-    @And("I click on confirm button")
-    public void clickOnConfirm(){
         administratorAccessPage.clickConfirmBtn();
-    }
-
-    @Then("I should see the Administration page")
-    public void adminPageView(){
-        assertEquals(administrationPage.getHeader(), "Administration");
-    }
-
-    @When("I click on Project roles at the system panel")
-    public void clickOnProjectRoles(){
         administrationPage.accessProjectRolesPage();
-    }
-
-    @Then("I should see the Project Roles page")
-    public void projectRoleView(){
-        assertEquals(projectRolePage.getHeader(), "Project Role Browser");
     }
 
     @When("I input name {string} and description {string} for a project role")
@@ -72,4 +42,44 @@ public class ProjectRoleStep {
         assertTrue(projectRolePage.isRolePresent(name));
     }
 
+    // ----- Add existing user to a project role -----
+    @Given("the project role {string} exists")
+    public void ensureProjectRoleExists(String roleName) {
+        projectRolePage.getPage();
+        if (!projectRolePage.isRolePresent(roleName)) {
+            projectRolePage.setNameInput(roleName);
+            projectRolePage.clickAddRoleButton();
+        }
+    }
+
+    @And("I am on the users and roles page of a project settings")
+    public void onUsersAndRolesPage(){
+        usersAndRolesPage.getPage();
+    }
+
+    @When("I click add users to a role button")
+    public void addUserToRole(){
+        usersAndRolesPage.clickAddUserToRoleBtn();
+    }
+
+    @And("I input {string} and choose user {string} from autocomplete for user search")
+    public void setUserSearchFromAutoComplete(String input, String name){
+        usersAndRolesPage.setName(input, name);
+    }
+
+    @And("I choose a role {string}")
+    public void chooseRole(String role){
+        usersAndRolesPage.setRole(role);
+    }
+
+    @And("I click add button")
+    public void clickAddBtn(){
+        usersAndRolesPage.clickAddBtn();
+    }
+
+    @Then("I should see the user {string} with role {string} in the users and roles table")
+    public void viewUserAndRoleTable(String name, String role){
+        assertEquals(usersAndRolesPage.getNameFromTable(), name);
+        assertEquals(usersAndRolesPage.getRoleFromTable(), role);
+    }
 }
