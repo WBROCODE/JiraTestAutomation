@@ -1,6 +1,7 @@
 package Page;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -50,7 +51,9 @@ public class UserManagementPage extends BasePage{
     }
 
     public boolean matchFirstUserName(String expectedUsername) {
-        System.out.println(driver.getPageSource());
+        wait.until(driver -> ((JavascriptExecutor) driver)
+                .executeScript("return document.readyState").equals("complete")
+        );
         WebElement usernameCell = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
                         By.xpath("//span[@class='username']")
