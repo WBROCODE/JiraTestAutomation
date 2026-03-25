@@ -31,8 +31,13 @@ public class PermissionSchemeApiStep {
                 context.set("c_pass",context.get("r_userpass"));
                 break;
 
+            case "lead":
+                context.set("c_user",context.get("r_user_lead"));
+                context.set("c_pass",context.get("r_user_leadpass"));
+                break;
+
             case "no_login":
-                context.set("c_user",context.get("r_user"));
+                context.set("c_user","WrongUser");
                 context.set("c_pass","WrongPass");
                 break;
 
