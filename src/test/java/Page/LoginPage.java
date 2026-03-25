@@ -15,7 +15,7 @@ public class LoginPage extends BasePage{
     private WebElement loginBtn;
 
     public void login(String username, String password){
-        wait.until(ExpectedConditions.visibilityOf(usernameInput));
+        wait.until(ExpectedConditions.elementToBeClickable(usernameInput));
         usernameInput.sendKeys(username);
         passwordInput.sendKeys(password);
         loginBtn.click();

@@ -10,6 +10,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import static org.testng.Assert.assertTrue;
 
+//This class was just an environment setup to check things were good before starting the project
 public class CreateUserStep {
     private LoginPage loginPage = new LoginPage();
     private DefaultDashboardPage defaultDashboardPage = new DefaultDashboardPage();

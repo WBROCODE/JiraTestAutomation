@@ -18,6 +18,12 @@ public class ProjectRolePage extends BasePage{
     @FindBy(id = "role_submit")
     private WebElement addRoleBtn;
 
+    @FindBy(id = "login-form-authenticatePassword")
+    private WebElement passwordInput;
+
+    @FindBy(id = "login-form-submit")
+    private WebElement confirmBtn;
+
     public String getHeader(){
         wait.until(ExpectedConditions.visibilityOf(header));
         return header.getText();
@@ -35,7 +41,16 @@ public class ProjectRolePage extends BasePage{
         addRoleBtn.click();
     }
 
+    public void getPage(){
+        String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
+        driver.get(baseUrl + "/secure/project/ViewProjectRoles.jspa");
+        wait.until(ExpectedConditions.visibilityOf(passwordInput));
+        passwordInput.sendKeys("test");
+        confirmBtn.click();
+    }
+
     public boolean isRolePresent(String roleName){
+        wait.until(ExpectedConditions.visibilityOf(header));
         String xpath = "//table[@id='project_roles']//td[normalize-space()='" + roleName + "']";
         return driver.findElement(By.xpath(xpath)).isDisplayed();
     }
