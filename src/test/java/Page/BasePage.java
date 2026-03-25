@@ -16,7 +16,7 @@ public abstract class BasePage {
 
     protected BasePage() {
         this.driver = DriverFactory.getDriver();
-        this.wait = new WebDriverWait(driver, 30);
+        this.wait = new WebDriverWait(driver, 15);
         this.navBar = new NavBar(driver);
         PageFactory.initElements(driver, this);
     }
