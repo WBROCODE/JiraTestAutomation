@@ -1,0 +1,81 @@
+package Page;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+
+public class UserManagementPage extends BasePage{
+    @FindBy(id = "user-filter-userSearchFilter")
+    private WebElement Search;
+    @FindBy(id = "user-filter-user-filter-active")
+    private WebElement Status;
+    @FindBy(id = "user-filter-submit")
+    private WebElement SearchButton;
+    @FindBy(id = "user-filter-group-field")
+    private WebElement Group;
+
+
+    public void navigateTo(){
+        String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
+        driver.get(baseUrl+"/secure/admin/user/UserBrowser.jspa");
+    }
+
+    public void searchUserByStatus(String username, String status) {
+        wait.until(ExpectedConditions.refreshed(
+                ExpectedConditions.visibilityOfElementLocated(By.id("user-filter-userSearchFilter"))
+        ));
+        Search.sendKeys(username);
+        Select select = new Select(Status);
+
+        if (status.equalsIgnoreCase("active")) {
+            select.selectByValue("true");
+        } else {
+            select.selectByValue("false");
+        }
+
+        SearchButton.click();
+    }
+
+    public void searchUserByGroup(String username, String group) {
+        wait.until(ExpectedConditions.refreshed(
+                ExpectedConditions.visibilityOfElementLocated(By.id("user-filter-userSearchFilter"))
+        ));
+        Search.sendKeys(username);
+        Group.sendKeys(group);
+
+        SearchButton.click();
+    }
+
+    public boolean matchFirstUserName(String expectedUsername) {
+        wait.until(ExpectedConditions.refreshed(
+                ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[@class='username']"))
+        ));
+        WebElement usernameCell = driver.findElement(By.xpath("//span[@class='username']"));
+        String actualUsername = usernameCell.getText().trim();
+        return actualUsername.contains(expectedUsername);
+    }
+
+    public void deactivateFirst() {
+        WebElement deactivateBtn = driver.findElement(By.xpath("//td[@data-cell-type='operations']/a"));
+        deactivateBtn.click();
+        WebElement checkBox = driver.findElement(By.xpath("//label[@for='user-edit-active']"));
+        checkBox.click();
+        WebElement sumbitButton = driver.findElement(By.id("user-edit-submit"));
+        sumbitButton.click();
+    }
+
+    public void assignFirstTo(String groupname) {
+        WebElement dotBtn = driver.findElement(By.xpath("//td[@data-cell-type='operations']//span"));
+        dotBtn.click();
+        WebElement editGroup = driver.findElement(By.xpath("//a[@class='trigger-dialog editgroups_link']"));
+        editGroup.click();
+        WebElement groupToJoin = driver.findElement(By.id("groupsToJoin-textarea"));
+        groupToJoin.sendKeys(groupname);
+        groupToJoin.sendKeys(Keys.ENTER);
+        WebElement confirmBtn = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("user-edit-groups-join")));
+        confirmBtn.click();
+    }
+}

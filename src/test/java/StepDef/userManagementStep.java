@@ -3,6 +3,7 @@ package StepDef;
 import Driver.DriverFactory;
 import Driver.SenarioContext;
 import Page.*;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -12,8 +13,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-import java.time.Duration;
-import java.util.List;
 import java.util.Map;
 
 public class userManagementStep {
@@ -23,12 +22,14 @@ public class userManagementStep {
     private final LoggedinDashboardPage loggedinDashboardPage = new LoggedinDashboardPage();
     private final AdministratorAccessPage administratorAccessPage = new AdministratorAccessPage();
     private final CreatUserPage createUserPage = new CreatUserPage();
+    private final UserManagementPage userManagementPage = new UserManagementPage();
+    private final NavBar navBar = new NavBar(DriverFactory.getDriver());
 
     public userManagementStep(SenarioContext context){
         this.context = context;
     }
-    @Given("I am logged in as {string}")
-    public void i_am_logged_in_as(String role){
+    @Given("I am logged in as {string} {string}")
+    public void i_am_logged_in_as(String role,String success){
         switch (role) {
             case "admin":
                 context.set("c_user",context.get("d_user"));
@@ -57,7 +58,9 @@ public class userManagementStep {
         DriverFactory.getDriver().get(baseUrl);
         defaultDashboardPage.clickLoginBtn();
         loginPage.login(context.get("c_user"), context.get("c_pass"));
-        Assert.assertTrue(loggedinDashboardPage.isAvatarDisplayed());
+        if (success.equals("success")) {
+            Assert.assertTrue(loggedinDashboardPage.isAvatarDisplayed());
+        }
     }
 
     @Given("I navigate to the user create form")
@@ -108,4 +111,52 @@ public class userManagementStep {
 
         createUserPage.submit();
     }
+
+    @Given("I am on the user management page")
+    public void i_am_on_the_user_management_page() {
+        userManagementPage.navigateTo();
+        administratorAccessPage.setPasswordInput(context.get("c_pass"));
+        administratorAccessPage.clickConfirmBtn();
+    }
+
+    @And("I search for {string} with {string} status")
+    public void i_search_for_user_with_status(String userKey, String status) {
+        String username = context.get(userKey);
+        userManagementPage.searchUserByStatus(username, status);
+        context.set("searched_username",username);
+    }
+
+    @When("I deactivate the first match user")
+    public void i_deactivate_the_first_match_user() {
+        String username = context.get("searched_username");
+        Assert.assertTrue(userManagementPage.matchFirstUserName(username));
+        userManagementPage.deactivateFirst();
+    }
+
+    @Then("I should see the user in the result list")
+    public void i_should_see_the_user_in_the_result_list() {
+        String username = context.get("searched_username");
+        Assert.assertTrue(userManagementPage.matchFirstUserName(username));
+    }
+
+    @Then("I log out")
+    public void i_log_out() {
+        navBar.logOut();
+    }
+    @When("I search for {string} with {string} group")
+    public void search_user_with_group(String userKey, String groupKey) {
+        String username = context.get(userKey);
+        String group = context.get(groupKey);
+        userManagementPage.searchUserByGroup(username, group);
+        context.set("searched_username",username);
+    }
+
+    @When("I assign the first user to {string} group")
+    public void i_assign_the_first_user_to(String groupKey) {
+        String username = context.get("searched_username");
+        String groupname = context.get(groupKey);
+        Assert.assertTrue(userManagementPage.matchFirstUserName(username));
+        userManagementPage.assignFirstTo(groupname);
+    }
+
 }

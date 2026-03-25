@@ -54,4 +54,10 @@ public class NavBar {
         }
         wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
+
+    public void logOut(){
+        clickNavbarElement("avatar");
+        WebElement logout = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("log_out")));
+        logout.click();
+    }
 }
