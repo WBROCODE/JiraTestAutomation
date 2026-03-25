@@ -237,7 +237,7 @@ public class ContextInitlizer {
     }
 
     public void transitionIssue(String issueKey,
-                                String transitionName) {
+                                IssueTransition transitionName) {
 
         transitionIssue(issueKey,
                 IssueTransition.START_PROGRESS,

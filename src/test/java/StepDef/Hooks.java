@@ -1,10 +1,13 @@
 package StepDef;
 
 import Driver.ContextInitlizer;
+import Driver.ContextInitlizer.IssueTransition;
 import Driver.DriverFactory;
 import Driver.SenarioContext;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
+
+import java.util.Arrays;
 
 // clean up browser after each scenario to avoid state leaking
 public class Hooks {
@@ -34,5 +37,55 @@ public class Hooks {
     @Before("@RequireRole")
     public void Setup_Role(){
         init.InitlizeRole("r_role","test");
+    }
+
+    @Before("@RequireMockProject")
+    public void Setup_Env() {
+        init.InitlizeUser("r_user_qa", "pass", "TEST@TEST");
+        init.InitlizeUser("r_user_dev", "pass", "TEST@TEST");
+        init.InitlizeUser("r_user_lead", "pass", "TEST@TEST");
+
+        init.initlizePermissionScheme("r_schema_minmal","test");
+
+        init.InitlizeRole("r_role_qa", "test");
+        init.InitlizeRole("r_role_dev", "test");
+        init.InitlizeRole("r_role_lead", "test");
+
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "BROWSE_PROJECTS", context.get("r_role_qa_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "BROWSE_PROJECTS", context.get("r_role_dev_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "BROWSE_PROJECTS", context.get("r_role_lead_id").toString());
+
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "ASSIGNABLE_USER", context.get("r_role_qa_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "ASSIGNABLE_USER", context.get("r_role_dev_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "ASSIGNABLE_USER", context.get("r_role_lead_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "ASSIGN_ISSUES", context.get("r_role_lead_id").toString());
+
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "TRANSITION_ISSUES", context.get("r_role_qa_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "TRANSITION_ISSUES", context.get("r_role_dev_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "TRANSITION_ISSUES", context.get("r_role_lead_id").toString());
+
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "CLOSE_ISSUES", context.get("r_role_qa_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "RESOLVE_ISSUES", context.get("r_role_dev_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "MANAGE_SPRINTS_PERMISSION", context.get("r_role_lead_id").toString());
+
+        init.initlizeProject("MOCK","r_mock",context.get("r_schema_minmal_id").toString());
+
+        init.addUserToProjectWithRole(context.get("r_mock_id").toString(),context.get("r_role_qa_id").toString(), Arrays.asList(context.get("r_user_qa")));
+        init.addUserToProjectWithRole(context.get("r_mock_id").toString(),context.get("r_role_dev_id").toString(), Arrays.asList(context.get("r_user_dev")));
+        init.addUserToProjectWithRole(context.get("r_mock_id").toString(),context.get("r_role_lead_id").toString(), Arrays.asList(context.get("r_user_lead")));
+
+        init.initializeIssue(context.get("r_mock_id").toString(), "r_issue_teamlead_task_todo", "Task");
+        init.initializeIssue(context.get("r_mock_id").toString(), "r_issue_dev_bug_todo_sum", "Bug");
+        init.initializeIssue(context.get("r_mock_id").toString(), "r_issue_dev_bug_todo_sum", "Bug");
+        init.initializeIssue(context.get("r_mock_id").toString(), "r_issue_qa_task_resolved_sum", "Task");
+
+        init.transitionIssue(context.get("r_issue_qa_task_resolved_sum").toString(),IssueTransition.RESOLVE_ISSUE);
+
+
+        //TODO: did not actually assign the issue to user, will do after issue api is done
+
+        init.initializeSprint("r_mock_sprint",context.get("MOCK"));
+
+        init.addIssueToSprint(context.get("r_issue_teamlead_task_todo").toString(),context.get("r_mock_sprint"));
     }
 }
