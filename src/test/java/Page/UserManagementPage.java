@@ -1,14 +1,11 @@
 package Page;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
-
-import java.util.List;
 
 public class UserManagementPage extends BasePage{
     @FindBy(id = "user-filter-userSearchFilter")
@@ -53,21 +50,8 @@ public class UserManagementPage extends BasePage{
     }
 
     public boolean matchFirstUserName(String expectedUsername) {
-        System.out.println(driver.getPageSource());
-        System.out.println(driver.getPageSource().contains(expectedUsername));
-        wait.until(driver -> ((JavascriptExecutor) driver)
-                .executeScript("return document.readyState").equals("complete")
-        );
-
-        List<WebElement> users = wait.until(
-                        ExpectedConditions.numberOfElementsToBeMoreThan(
-                                By.xpath("//span[contains(@class,'username')]"), 0
-                )
-        );
-
-        WebElement firstUser = users.get(0);
-        System.out.println(firstUser.getText());
-        String actualUsername = firstUser.getText().trim();
+        WebElement usernameCell = driver.findElement(By.cssSelector(".username"));
+        String actualUsername = usernameCell.getText().trim();
         return actualUsername.contains(expectedUsername);
     }
 
