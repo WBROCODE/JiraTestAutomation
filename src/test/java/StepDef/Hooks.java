@@ -59,6 +59,7 @@ public class Hooks {
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "ASSIGNABLE_USER", context.get("r_role_dev_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "ASSIGNABLE_USER", context.get("r_role_lead_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "ASSIGN_ISSUES", context.get("r_role_lead_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "CREATE_ISSUES", context.get("r_role_lead_id").toString());
 
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "TRANSITION_ISSUES", context.get("r_role_qa_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "TRANSITION_ISSUES", context.get("r_role_dev_id").toString());
@@ -67,25 +68,29 @@ public class Hooks {
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "CLOSE_ISSUES", context.get("r_role_qa_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "RESOLVE_ISSUES", context.get("r_role_dev_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "MANAGE_SPRINTS_PERMISSION", context.get("r_role_lead_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "SCHEDULE_ISSUES", context.get("r_role_lead_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "EDIT_ISSUES", context.get("r_role_lead_id").toString());
 
-        init.initlizeProject("MOCK","r_mock",context.get("r_schema_minmal_id").toString());
+        init.initlizeProject("MOCK","r_mock",context.get("r_user_lead"),context.get("r_schema_minmal_id").toString(),context.get("d_user"),context.get("d_pass"),false);
+        String user_qa = context.get("r_user_qa");
+        String user_dev = context.get("r_user_dev");
+        String user_lead = context.get("r_user_lead");
+        init.addUserToProjectWithRole(context.get("r_mock_id").toString(),context.get("r_role_qa_id").toString(), Arrays.asList(user_qa));
+        init.addUserToProjectWithRole(context.get("r_mock_id").toString(),context.get("r_role_dev_id").toString(), Arrays.asList(user_dev));
+        init.addUserToProjectWithRole(context.get("r_mock_id").toString(),context.get("r_role_lead_id").toString(), Arrays.asList(user_lead));
 
-        init.addUserToProjectWithRole(context.get("r_mock_id").toString(),context.get("r_role_qa_id").toString(), Arrays.asList(context.get("r_user_qa")));
-        init.addUserToProjectWithRole(context.get("r_mock_id").toString(),context.get("r_role_dev_id").toString(), Arrays.asList(context.get("r_user_dev")));
-        init.addUserToProjectWithRole(context.get("r_mock_id").toString(),context.get("r_role_lead_id").toString(), Arrays.asList(context.get("r_user_lead")));
+        init.initializeIssue(context.get("MOCK").toString(), "r_issue_teamlead_task_todo", "Task",context.get("r_user_lead"),context.get("r_user_leadpass"));
+        init.initializeIssue(context.get("MOCK").toString(), "r_issue_dev_bug_todo_sum", "Bug",context.get("r_user_lead"),context.get("r_user_leadpass"));
+        init.initializeIssue(context.get("MOCK").toString(), "r_issue_dev_bug_todo_sum", "Bug",context.get("r_user_lead"),context.get("r_user_leadpass"));
+        init.initializeIssue(context.get("MOCK").toString(), "r_issue_qa_task_resolved_sum", "Task",context.get("r_user_lead"),context.get("r_user_leadpass"));
 
-        init.initializeIssue(context.get("r_mock_id").toString(), "r_issue_teamlead_task_todo", "Task");
-        init.initializeIssue(context.get("r_mock_id").toString(), "r_issue_dev_bug_todo_sum", "Bug");
-        init.initializeIssue(context.get("r_mock_id").toString(), "r_issue_dev_bug_todo_sum", "Bug");
-        init.initializeIssue(context.get("r_mock_id").toString(), "r_issue_qa_task_resolved_sum", "Task");
-
-        init.transitionIssue(context.get("r_issue_qa_task_resolved_sum").toString(),IssueTransition.RESOLVE_ISSUE);
+        init.transitionIssue(context.get("r_issue_qa_task_resolved_sum").toString(),IssueTransition.RESOLVE_ISSUE,context.get("r_user_dev"),context.get("r_user_devpass"));
 
 
         //TODO: did not actually assign the issue to user, will do after issue api is done
 
-        init.initializeSprint("r_mock_sprint",context.get("MOCK"));
+        init.initializeSprint("r_mock_sprint",context.get("MOCK"),context.get("r_user_lead"),context.get("r_user_leadpass"));
 
-        init.addIssueToSprint(context.get("r_issue_teamlead_task_todo").toString(),context.get("r_mock_sprint"));
+        init.addIssueToSprint(context.get("r_issue_teamlead_task_todo").toString(),context.get("r_mock_sprint"),context.get("r_user_lead"),context.get("r_user_leadpass"));
     }
 }

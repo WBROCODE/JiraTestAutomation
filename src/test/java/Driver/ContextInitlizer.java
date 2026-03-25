@@ -240,7 +240,7 @@ public class ContextInitlizer {
                                 IssueTransition transitionName) {
 
         transitionIssue(issueKey,
-                IssueTransition.START_PROGRESS,
+                transitionName,
                 cont.get("d_user"),
                 cont.get("d_pass"));
     }
@@ -257,7 +257,7 @@ public class ContextInitlizer {
 
         List<Map<String, Object>> transitions =
                 getRes.jsonPath().getList("transitions");
-
+        System.out.println(getRes.asPrettyString());
         String transitionId = null;
 
         for (Map<String, Object> t : transitions) {
