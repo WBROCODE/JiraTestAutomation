@@ -20,6 +20,7 @@ public class DriverFactory {
             options.addArguments("--no-sandbox");
             options.addArguments("--disable-dev-shm-usage");
             options.addArguments("--window-size=1920,1080");
+            options.setAcceptInsecureCerts(true);
             webDriver = new ChromeDriver(options);
             webDriver.manage().timeouts().implicitlyWait(15, TimeUnit.SECONDS);
             driverLocal.set(webDriver);
