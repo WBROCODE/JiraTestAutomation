@@ -231,8 +231,11 @@ public class ContextInitlizer {
 
         System.out.println(re.asPrettyString());
         re.then().statusCode(201);
-        int IssueId = re.jsonPath().getInt("id");
-        cont.set(summary,IssueId);
+        int issueId = re.jsonPath().getInt("id");
+        String issueKey = re.jsonPath().getString("key");
+
+        cont.set(summary + "_id", issueId);
+        cont.set(summary + "_key", issueKey);
         System.out.println("Create issue success");
     }
 
@@ -310,7 +313,23 @@ public class ContextInitlizer {
 
         System.out.println("Sprint created: " + sprintId);
 
-        re = Sapi.activateSprint(sprintId,sprintName, boardId,currentUser, currentPass);
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ");
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        String startDate = sdf.format(cal.getTime());
+
+        cal.add(java.util.Calendar.DAY_OF_MONTH, 7);
+        String endDate = sdf.format(cal.getTime());
+
+        cont.set(sprintName + "_startDate", startDate);
+        cont.set(sprintName + "_endDate", endDate);
+
+        re = Sapi.activateSprint(sprintId,
+                sprintName,
+                boardId,
+                startDate,
+                endDate,
+                currentUser,
+                currentPass);
         System.out.println(re.asPrettyString());
         re.then().statusCode(200);
 
