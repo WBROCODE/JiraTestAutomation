@@ -53,15 +53,15 @@ public class UserManagementPage extends BasePage{
     }
 
     public boolean matchFirstUserName(String expectedUsername) {
+        System.out.println(driver.getPageSource());
+        System.out.println(driver.getPageSource().contains(expectedUsername));
         wait.until(driver -> ((JavascriptExecutor) driver)
                 .executeScript("return document.readyState").equals("complete")
         );
 
         List<WebElement> users = wait.until(
-                ExpectedConditions.refreshed(
                         ExpectedConditions.numberOfElementsToBeMoreThan(
                                 By.xpath("//span[contains(@class,'username')]"), 0
-                        )
                 )
         );
 
