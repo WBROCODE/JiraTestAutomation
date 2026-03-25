@@ -29,6 +29,17 @@ public class Hooks {
         init.InitlizeUser("r_user","pass","TEST@TEST");
     }
 
+    @Before("@RequireGroup")
+    public void Setup_Group(){
+        init.InitlizedGroup("r_group");
+    }
+
+    @Before("@RequireGroup")
+    public void Setup_UserWithGroup(){
+        init.InitlizedGroup("r_user_group");
+        init.initlizedUserToExistingGroup("r_user","pass","TEST@TEST","r_user_group");
+    }
+
     @Before("@RequirePermissionScheme")
     public void Setup_PermissionScheme(){
         init.initlizePermissionScheme("r_schema","test");
