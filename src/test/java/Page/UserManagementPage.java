@@ -48,17 +48,12 @@ public class UserManagementPage extends BasePage{
         wait.until(ExpectedConditions.refreshed(
                 ExpectedConditions.visibilityOfElementLocated(By.id("user-filter-userSearchFilter"))
         ));
-        System.out.println("Search Before: " + Search.getAttribute("value"));
-        System.out.println("userneam in pagemodel" + username);
         Search.clear();
-        System.out.println("Search after clear: " + Search.getAttribute("value"));
         Search.sendKeys(username);
 
         Group.clear();
         Group.sendKeys(group);
         Group.sendKeys(Keys.ENTER);
-        System.out.println("Search AFTER: " + Search.getAttribute("value"));
-        System.out.println("Group : " + Group.getAttribute("value"));
         SearchButton.click();
     }
 
