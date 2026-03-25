@@ -121,6 +121,7 @@ public class userManagementStep {
 
     @And("I search for {string} with {string} status")
     public void i_search_for_user_with_status(String userKey, String status) {
+        userManagementPage.navigateTo();
         String username = context.get(userKey);
         userManagementPage.searchUserByStatus(username, status);
         context.set("searched_username",username);
@@ -145,6 +146,7 @@ public class userManagementStep {
     }
     @When("I search for {string} with {string} group")
     public void search_user_with_group(String userKey, String groupKey) {
+        userManagementPage.navigateTo();
         String username = context.get(userKey);
         String group = context.get(groupKey);
         userManagementPage.searchUserByGroup(username, group);
