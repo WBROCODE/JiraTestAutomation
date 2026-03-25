@@ -8,6 +8,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.List;
+
 public class UserManagementPage extends BasePage{
     @FindBy(id = "user-filter-userSearchFilter")
     private WebElement Search;
@@ -54,12 +56,18 @@ public class UserManagementPage extends BasePage{
         wait.until(driver -> ((JavascriptExecutor) driver)
                 .executeScript("return document.readyState").equals("complete")
         );
-        WebElement usernameCell = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        By.xpath("//span[@class='username']")
+
+        List<WebElement> users = wait.until(
+                ExpectedConditions.refreshed(
+                        ExpectedConditions.numberOfElementsToBeMoreThan(
+                                By.xpath("//span[contains(@class,'username')]"), 0
+                        )
                 )
         );
-        String actualUsername = usernameCell.getText().trim();
+
+        WebElement firstUser = users.get(0);
+        System.out.println(firstUser.getText());
+        String actualUsername = firstUser.getText().trim();
         return actualUsername.contains(expectedUsername);
     }
 
