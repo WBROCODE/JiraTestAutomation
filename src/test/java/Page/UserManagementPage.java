@@ -52,18 +52,6 @@ public class UserManagementPage extends BasePage{
         Group.sendKeys(Keys.ENTER);
 
         SearchButton.click();
-
-        List<WebElement> users = wait.until(
-                ExpectedConditions.refreshed(
-                        ExpectedConditions.numberOfElementsToBeMoreThan(
-                                By.xpath("//span[contains(@class,'username')]"), 0
-                        )
-                )
-        );
-
-        for (WebElement user : users) {
-            System.out.println(user.getText().trim());
-        }
     }
 
     public boolean matchFirstUserName(String expectedUsername) {
