@@ -148,6 +148,7 @@ public class userManagementStep {
     public void search_user_with_group(String userKey, String groupKey) {
         userManagementPage.navigateTo();
         String username = context.get(userKey);
+        System.out.println("Step username : " + username);
         String group = context.get(groupKey);
         userManagementPage.searchUserByGroup(username, group);
         context.set("searched_username",username);
