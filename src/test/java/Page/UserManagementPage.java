@@ -50,6 +50,7 @@ public class UserManagementPage extends BasePage{
     }
 
     public boolean matchFirstUserName(String expectedUsername) {
+        System.out.println(driver.getPageSource());
         WebElement usernameCell = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
                         By.xpath("//span[@class='username']")
