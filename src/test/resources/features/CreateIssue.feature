@@ -1,4 +1,4 @@
-@env
+@CreateIssue
 Feature: team leader can create issues
 
   Scenario:

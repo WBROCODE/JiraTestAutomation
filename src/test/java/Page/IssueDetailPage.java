@@ -7,6 +7,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 public class IssueDetailPage extends BasePage {
 
     private final By issueKey = By.id("key-val");
+    private final By edit = By.xpath("//span[contains(text(),'Edit')]");
 
     // navigate to a specific issue
     public void navigateTo(String issueKeyStr) {
@@ -15,8 +16,17 @@ public class IssueDetailPage extends BasePage {
         wait.until(ExpectedConditions.visibilityOfElementLocated(issueKey));
     }
 
-    // verify the page displays the correct issue
+    // confirm the page is correct
     public String getDisplayedIssueKey() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(issueKey)).getText();
     }
+
+    // click the edit button
+    public void clickEdit(){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(edit)).click();
+    }
+
+
+
+
 }
