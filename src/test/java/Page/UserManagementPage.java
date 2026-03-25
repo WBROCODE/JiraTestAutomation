@@ -47,6 +47,11 @@ public class UserManagementPage extends BasePage{
         Group.sendKeys(group);
 
         SearchButton.click();
+        wait.until(ExpectedConditions.refreshed(
+                ExpectedConditions.numberOfElementsToBeMoreThan(
+                        By.cssSelector(".username"), 0
+                )
+        ));
     }
 
     public boolean matchFirstUserName(String expectedUsername) {
