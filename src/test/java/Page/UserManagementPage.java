@@ -7,6 +7,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.List;
+
 public class UserManagementPage extends BasePage{
     @FindBy(id = "user-filter-userSearchFilter")
     private WebElement Search;
@@ -40,13 +42,28 @@ public class UserManagementPage extends BasePage{
     }
 
     public void searchUserByGroup(String username, String group) {
-        wait.until(ExpectedConditions.refreshed(
-                ExpectedConditions.visibilityOfElementLocated(By.id("user-filter-userSearchFilter"))
-        ));
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("user-filter-userSearchFilter")));
+
+        Search.clear();
         Search.sendKeys(username);
+
+        Group.clear();
         Group.sendKeys(group);
+        Group.sendKeys(Keys.ENTER);
 
         SearchButton.click();
+
+        List<WebElement> users = wait.until(
+                ExpectedConditions.refreshed(
+                        ExpectedConditions.numberOfElementsToBeMoreThan(
+                                By.xpath("//span[contains(@class,'username')]"), 0
+                        )
+                )
+        );
+
+        for (WebElement user : users) {
+            System.out.println(user.getText().trim());
+        }
     }
 
     public boolean matchFirstUserName(String expectedUsername) {
