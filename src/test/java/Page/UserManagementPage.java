@@ -45,7 +45,9 @@ public class UserManagementPage extends BasePage{
     }
 
     public void searchUserByGroup(String username, String group) {
-        wait.until(ExpectedConditions.elementToBeClickable(By.id("user-filter-userSearchFilter")));
+        wait.until(ExpectedConditions.refreshed(
+                ExpectedConditions.visibilityOfElementLocated(By.id("user-filter-userSearchFilter"))
+        ));
         System.out.println("Search Before: " + Search.getAttribute("value"));
         System.out.println("userneam in pagemodel" + username);
         Search.clear();
