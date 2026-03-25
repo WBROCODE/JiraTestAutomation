@@ -46,13 +46,12 @@ public class UserManagementPage extends BasePage{
     public void searchUserByGroup(String username, String group) {
         wait.until(ExpectedConditions.elementToBeClickable(By.id("user-filter-userSearchFilter")));
 
-        Search.clear();
         Search.sendKeys(username);
 
-        Group.clear();
         Group.sendKeys(group);
         Group.sendKeys(Keys.ENTER);
-
+        System.out.println("Search : " + Search.getAttribute("value"));
+        System.out.println("Group : " + Group.getAttribute("value"));
         SearchButton.click();
     }
 
