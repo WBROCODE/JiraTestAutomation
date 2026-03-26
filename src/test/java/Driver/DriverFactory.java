@@ -16,11 +16,17 @@ public class DriverFactory {
     public static WebDriver getDriver() {
         if (driverLocal.get() == null) {
             WebDriver webDriver;
+            // Optional system properties allow CI or local runs to pin a specific driver build.
             String driverVersion = System.getProperty("chromeDriverVersion");
             String arch = System.getProperty("chromeArchitecture");
             String defaultDrive = System.getProperty("defaultDriver");
             System.out.println(driverVersion + " chrome driver version");
             WebDriverManager wdm = WebDriverManager.chromedriver();
+
+            // Apply explicit driver version and CPU architecture only when the run provides overrides.
+            // these properties are set in the jenkins build step
+            // for mac arm architecture, use the following in jenkins step. The version must be full for arm architecture.
+            // mvn clean test -Dcucumber.filter.tags="${TAG}" -DbaseUrl=http://jira:8080 -DchromeDriverVersion=146.0.7680.153 -DchromeArchitecture=ARM64
 
             if (driverVersion != null && !driverVersion.isEmpty()) {
                 wdm.driverVersion(driverVersion);
@@ -29,23 +35,10 @@ public class DriverFactory {
             if (arch != null && !arch.isEmpty()) {
                 wdm.architecture(Architecture.valueOf(arch));
             }
-
             wdm.setup();
-            String os = System.getProperty("os.name").toLowerCase();
             ChromeOptions options = new ChromeOptions();
-            // Use WebDriverManager for local (Mac/Windows), and fixed path for Jenkins/Linux
-            if (defaultDrive == null){
-                defaultDrive = "false";
-            }
-            if(!defaultDrive.equals("true")) {
-                if (os.contains("mac") || os.contains("win")) {
-                    WebDriverManager.chromedriver().setup();
-                } else {
-                    System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
-                    options.setBinary("/usr/bin/chromium");
-                }
-            }
 
+            // Shared headless browser configuration for deterministic test runs.
             options.addArguments("--headless=new");
             options.addArguments("--disable-gpu");
             options.addArguments("--no-sandbox");
@@ -56,6 +49,7 @@ public class DriverFactory {
             options.setExperimentalOption("prefs", prefs);
             options.setAcceptInsecureCerts(true);
             webDriver = new ChromeDriver(options);
+            // Project-wide implicit wait used by Selenium element lookups unless overridden.
             webDriver.manage().timeouts().implicitlyWait(15, TimeUnit.SECONDS);
             driverLocal.set(webDriver);
         }
@@ -64,6 +58,7 @@ public class DriverFactory {
 
     public static void teardown() {
         if (driverLocal.get() != null) {
+            // Clean up the browser for this thread and remove the cached instance.
             driverLocal.get().quit();
             driverLocal.remove();
         }
