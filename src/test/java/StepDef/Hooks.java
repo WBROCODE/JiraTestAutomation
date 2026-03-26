@@ -20,10 +20,6 @@ import java.util.Date;
 // clean up browser after each scenario to avoid state leaking
 public class Hooks {
 
-//    @Before("@IssueBlockUnblock")
-//    public void ensureFreshBrowserForIssueBlockUnblock() {
-//        DriverFactory.teardown();
-//    }
     private SenarioContext context;
     private ContextInitlizer init;
 
@@ -32,6 +28,7 @@ public class Hooks {
         this.init = new ContextInitlizer(context);
     }
 
+    // Close the browser after every scenario so UI state does not leak into the next one.
     @After
     public void tearDown(Scenario scenario) {
         if (scenario.isFailed()) {
@@ -51,32 +48,38 @@ public class Hooks {
         DriverFactory.teardown();
     }
 
+    // Seed a regular user for scenarios that need a non-admin account.
     @Before("@RequireRegularUser")
     public void Setup_User(){
         init.InitlizeUser("r_user","pass","TEST@TEST");
     }
 
+    // Seed a standalone group for scenarios that validate group assignment flows.
     @Before("@RequireGroup")
     public void Setup_Group(){
         init.InitlizedGroup("r_group");
     }
 
+    // Create a regular user that already belongs to a group used by filter tests.
     @Before("@RequireGroup")
     public void Setup_UserWithGroup(){
         init.InitlizedGroup("r_user_group");
         init.initlizedUserToExistingGroup("r_user","pass","TEST@TEST","r_user_group");
     }
 
+    // Provision a permission scheme that later hooks and tests can attach to projects.
     @Before("@RequirePermissionScheme")
     public void Setup_PermissionScheme(){
         init.initlizePermissionScheme("r_schema","test");
     }
 
+    // Provision a reusable project role for permission and project-role scenarios.
     @Before("@RequireRole")
     public void Setup_Role(){
         init.InitlizeRole("r_role","test");
     }
 
+    // Build the full mock project environment used by workflow and sprint scenarios.
     @Before("@RequireMockProject")
     public void Setup_Env() {
         init.InitlizeUser("r_user_qa", "pass", "TEST@TEST");
@@ -122,14 +125,14 @@ public class Hooks {
         init.initializeIssue(context.get("MOCK").toString(), "r_issue_dev_bug_todo_sum", "Bug",context.get("r_user_lead"),context.get("r_user_leadpass"));
         init.initializeIssue(context.get("MOCK").toString(), "r_issue_qa_task_resolved_sum", "Task",context.get("r_user_lead"),context.get("r_user_leadpass"));
 
-        init.transitionIssue(context.get("r_issue_qa_task_resolved_sum_id").toString(),IssueTransition.RESOLVE_ISSUE,context.get("r_user_dev"),context.get("r_user_devpass"));
+        init.transitionIssue(context.get("r_issue_qa_task_resolved_sum_key").toString(),IssueTransition.RESOLVE_ISSUE,context.get("r_user_dev"),context.get("r_user_devpass"));
 
 
         //TODO: did not actually assign the issue to user, will do after issue api is done
 
         init.initializeSprint("r_mock_sprint",context.get("MOCK"),context.get("r_user_lead"),context.get("r_user_leadpass"));
 
-        init.addIssueToSprint(context.get("r_issue_qa_task_resolved_sum_id").toString(),context.get("r_mock_sprint"),context.get("r_user_lead"),context.get("r_user_leadpass"));
+        init.addIssueToSprint(context.get("r_issue_teamlead_task_todo_key").toString(),context.get("r_mock_sprint"),context.get("r_user_lead"),context.get("r_user_leadpass"));
     }
 
     @Before("@RequireMockProjectNoSprint")

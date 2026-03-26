@@ -6,6 +6,8 @@ Assume the jira address is at "http://localhost:8080", or use system property "b
 
 For example "mvn clean test -Dcucumber.filter.tags=@env -DbaseUrl=http://jira:8080"
 
+Admin-only API setup reads `JIRA_ADMIN_USER` and `JIRA_ADMIN_PASS` from a local `.env` file in the project root. Copy `.env.example` to `.env` and fill in your Jira admin credentials before running tests that create users, groups, projects, roles, or permission schemes.
+
 ## Test Tags
 
 - `@userManagement` - Login and create user tests

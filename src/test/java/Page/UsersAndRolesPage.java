@@ -1,11 +1,13 @@
 package Page;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.List;
+
 
 public class UsersAndRolesPage extends BasePage{
     @FindBy(xpath = "//button[@data-testid='user-roles_add-users']")
@@ -20,11 +22,23 @@ public class UsersAndRolesPage extends BasePage{
     @FindBy(xpath = "//button[@form='ADD_USER_OR_GROUP_FORM']//span[normalize-space()='Add']")
     private WebElement addBtn;
 
-    @FindBy(xpath = "//table[@data-testid='project-roles--table']//span[normalize-space()='test']")
-    private WebElement tableUser;
+    @FindBy(xpath = "//button[@data-testid='user-roles_roles-filter--trigger']")
+    private WebElement rolesDropBtn;
 
-    @FindBy(xpath = "//table[@data-testid='project-roles--table']//span[normalize-space()='Team Lead']")
-    private WebElement tableRole;
+
+    public void clickRolesDropBtn(){
+        wait.until(ExpectedConditions.elementToBeClickable(rolesDropBtn)).click();
+    }
+
+    public void selectFilterRole(String role){
+        wait.until(ExpectedConditions.visibilityOf(
+                driver.findElement(By.xpath("//span[@data-item-title='true' and contains(normalize-space(), '" + role + "')]")))).click();
+    }
+
+    public String getNameFromFilterResult(String username){
+        return wait.until(ExpectedConditions.visibilityOf(
+                driver.findElement(By.xpath("//table[@data-testid='project-roles--table']//span[normalize-space()='" + username + "']")))).getText();
+    }
 
     public void getPage(){
         String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
@@ -51,12 +65,16 @@ public class UsersAndRolesPage extends BasePage{
         addBtn.click();
     }
 
-    public String getNameFromTable(){
-        return tableUser.getText();
-    }
-
-    public String getRoleFromTable(){
-        return tableRole.getText();
+    public boolean isUserWithRolePresent(String username, String roleName) {
+        try {
+            WebElement row = driver.findElement(By.xpath(
+                    "//table[@data-testid='project-roles--table']//tr[.//span[normalize-space()='" + username + "']]"
+            ));
+            WebElement roleCell = row.findElement(By.xpath(".//span[normalize-space()='" + roleName + "']"));
+            return roleCell.isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
     }
 
     private void closeAllPopups() {

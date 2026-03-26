@@ -6,6 +6,7 @@ import io.restassured.response.Response;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class ContextInitlizer {
     private SenarioContext cont;
@@ -19,6 +20,7 @@ public class ContextInitlizer {
     private BoardApi Bapi;
     private SprintApi Sapi;
 
+    // Build the helper with a shared scenario context and the API clients it uses.
     public ContextInitlizer(SenarioContext cont){
         this.cont = cont;
         this.Uapi = new UserApi();
@@ -45,10 +47,11 @@ public class ContextInitlizer {
         System.out.println(re.asPrettyString());
         cont.set("lastRes", re);
         cont.set(name,timestamped_username);
-        cont.set(name+password,password);
+        cont.set(name+"pass",password);
         System.out.println("Initialized user with "+timestamped_username + "and password " + password + " in senario context");
     }
 
+    // Deactivate an existing user and store the API response in scenario context.
     public void setUser(String name, String current_user,String current_pass){
         System.out.println("Attempt update user");
         Response re = Uapi.deactivateUser(name,current_user,current_pass);
@@ -56,6 +59,7 @@ public class ContextInitlizer {
         cont.set("lastRes", re);
     }
 
+    // Attempt a login for the supplied user and save the response for later assertions.
     public void userLogin(String name, String password){
         System.out.println("Attempt login user");
         Response re = Uapi.userLogin(name,password);
@@ -63,6 +67,7 @@ public class ContextInitlizer {
         cont.set("lastRes", re);
     }
 
+    // Query inactive users matching the supplied name and save the response in context.
     public void getInactiveUsers(String name, String current_user,String current_pass){
         System.out.println("Attempt get user");
         Response re = Uapi.getInactiveUsers(name,current_user,current_pass);
@@ -70,10 +75,12 @@ public class ContextInitlizer {
         cont.set("lastRes", re);
     }
 
+    // Create a group with default admin credentials and save its generated name in context.
     public void InitlizedGroup(String groupName){
         InitlizedGroup(groupName,cont.get("d_user"),cont.get("d_pass"));
     }
 
+    // Create a group with explicit credentials and save its generated name in context.
     public void InitlizedGroup(String groupName, String currentUser,String currentPass){
         String timestamped_groupName = groupName + (System.currentTimeMillis() % 100000);
         System.out.println("Attempt initltize group");
@@ -85,10 +92,12 @@ public class ContextInitlizer {
     }
 
 
+    // Create a user and add that generated user to an existing generated group.
     public void initlizedUserToExistingGroup(String name,String password, String email, String groupName){
         initlizedUserToExistingGroup(name,password,email,groupName,cont.get("d_user"),cont.get("d_pass"));
     }
 
+    // Create a user, then add it to a context-backed group using explicit credentials.
     public void initlizedUserToExistingGroup(String name,String password, String email, String groupName,String currentUser,String currentPass ){
         System.out.println("Attempt to add " + name +" to " + groupName);
         InitlizeUser(name,password,email);
@@ -98,6 +107,7 @@ public class ContextInitlizer {
         System.out.println("Sucess add " + cont.get(name) + " to " + cont.get(groupName));
     }
 
+    // Create a role with default admin credentials and store both its name and id in context.
     public void InitlizeRole(String name, String des){
         InitlizeRole(name,des,cont.get("d_user"),cont.get("d_pass"));
     }
@@ -115,10 +125,12 @@ public class ContextInitlizer {
         System.out.println("Sucess add role " + timestamped_name + " with id of " + roleId);
     }
 
+    // Create a permission scheme with default admin credentials and store it in context.
     public void initlizePermissionScheme(String name, String des){
         initlizePermissionScheme(name,des,cont.get("d_user"),cont.get("d_pass"));
     }
 
+    // Create a permission scheme with explicit credentials and store its name and id in context.
     public void initlizePermissionScheme(String name, String des, String currentUser,String currentPass){
         String timestamped_name = name + (System.currentTimeMillis() % 100000);
         System.out.println("Attempt to Create PermissionSchema " + timestamped_name);
@@ -131,6 +143,7 @@ public class ContextInitlizer {
         System.out.println("Sucess add scheme " + timestamped_name + " with id of " + SchemeId);
     }
 
+    // Grant a permission to a role within a scheme using default admin credentials.
     public void setPermissionScheme(String schemeId, String permission, String roleId){
         setPermissionScheme(schemeId,permission,roleId,cont.get("d_user"),cont.get("d_pass"));
     }
@@ -144,6 +157,7 @@ public class ContextInitlizer {
         System.out.println("Permession granted");
     }
 
+    // Create a project that uses an existing permission scheme with the default admin account.
     public void initlizeProject(String key,
                                 String name,
                                 String permissionSchemeId)
@@ -151,12 +165,14 @@ public class ContextInitlizer {
         initlizeProject(key,name,cont.get("d_user"),permissionSchemeId,cont.get("d_user"),cont.get("d_pass"),false);
     }
 
+    // Create a project with the default permission configuration.
     public void initlizeProject(String key,
                                 String name)
     {
         initlizeProject(key,name,cont.get("d_user"),"Default",cont.get("d_user"),cont.get("d_pass"),true);
     }
 
+    // Create a workflow scheme and project, then store the generated keys and ids in context.
     public void initlizeProject(String key,
                                 String name,
                                 String lead,
@@ -188,12 +204,14 @@ public class ContextInitlizer {
     }
 
 
+    // Add users to a project role using default admin credentials.
     public void addUserToProjectWithRole(String projectKey,
                                          String roleId,
                                          List<String> users){
         addUserToProjectWithRole(projectKey, roleId, users, cont.get("d_user"),cont.get("d_pass"));
     }
 
+    // Add the supplied users to a project role with explicit credentials.
     public void addUserToProjectWithRole(String projectKey,
                                          String roleId,
                                          List<String> users,
@@ -215,7 +233,7 @@ public class ContextInitlizer {
         initializeIssue(projectKey, summary, issueType, cont.get("d_user"), cont.get("d_pass"));
     }
 
-    //Please use unique summary, and IssueId is accesiable in context with summary string
+    //Please use unique summary, and IssueId is accessible in context with summary string
     public void initializeIssue(String projectKey,
                                 String summary,
                                 String issueType,
@@ -239,6 +257,7 @@ public class ContextInitlizer {
         System.out.println("Create issue success");
     }
 
+    // Transition an issue using the default admin credentials.
     public void transitionIssue(String issueKey,
                                 IssueTransition transitionName) {
 
@@ -248,6 +267,7 @@ public class ContextInitlizer {
                 cont.get("d_pass"));
     }
 
+    // Look up a transition id by name, then apply that transition to the issue.
     public void transitionIssue(String issueKey,
                                 IssueTransition transitionName,
                                 String currentUser,
@@ -283,6 +303,7 @@ public class ContextInitlizer {
         System.out.println("Transition success");
     }
 
+    // Create and activate a sprint for the project using default admin credentials.
     public void initializeSprint(String sprintName,
                                  String projectkey) {
 
@@ -292,6 +313,7 @@ public class ContextInitlizer {
                 cont.get("d_pass"));
     }
 
+    // Find the project's board, create a sprint on it, and activate the sprint window.
     public void initializeSprint(String sprintName,
                                  String projectkey,
                                  String currentUser, String currentPass) {
@@ -336,6 +358,7 @@ public class ContextInitlizer {
         System.out.println("Sprint activated");
     }
 
+    // Add an issue to a sprint using default admin credentials.
     public void addIssueToSprint(String issueKey,Integer sprintId) {
 
         addIssueToSprint(issueKey,
@@ -344,6 +367,7 @@ public class ContextInitlizer {
                 cont.get("d_pass"));
     }
 
+    // Add the supplied issue key to the target sprint with explicit credentials.
     public void addIssueToSprint(String issueKey,
                                  Integer sprintId,
                                  String user,
