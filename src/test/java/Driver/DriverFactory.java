@@ -20,7 +20,7 @@ public class DriverFactory {
             WebDriverManager wdm = WebDriverManager.chromedriver();
 
             if (driverVersion != null && !driverVersion.isEmpty()) {
-                wdm.browserVersion(driverVersion);
+                wdm.driverVersion(driverVersion);
             }
 
             wdm.setup();
@@ -31,8 +31,8 @@ public class DriverFactory {
             options.addArguments("--disable-dev-shm-usage");
             options.addArguments("--window-size=1920,1080");
             Map<String, Object> prefs = new HashMap<>();
-//            prefs.put("profile.password_manager_leak_detection", false);
-//            options.setExperimentalOption("prefs", prefs);
+            prefs.put("profile.password_manager_leak_detection", false);
+            options.setExperimentalOption("prefs", prefs);
             options.setAcceptInsecureCerts(true);
             webDriver = new ChromeDriver(options);
             webDriver.manage().timeouts().implicitlyWait(15, TimeUnit.SECONDS);
