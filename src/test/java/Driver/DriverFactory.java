@@ -1,7 +1,6 @@
 package Driver;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
-import io.github.bonigarcia.wdm.config.Architecture;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -30,7 +29,15 @@ public class DriverFactory {
             }
 
             wdm.setup();
+            String os = System.getProperty("os.name").toLowerCase();
             ChromeOptions options = new ChromeOptions();
+            // Use WebDriverManager for local (Mac/Windows), and fixed path for Jenkins/Linux
+            if (os.contains("mac") || os.contains("win")) {
+                WebDriverManager.chromedriver().setup();
+            } else {
+                System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
+                options.setBinary("/usr/bin/chromium");
+            }
             options.addArguments("--headless=new");
             options.addArguments("--disable-gpu");
             options.addArguments("--no-sandbox");
