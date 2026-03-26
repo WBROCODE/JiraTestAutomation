@@ -1,6 +1,7 @@
 package Driver;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
+import io.github.bonigarcia.wdm.config.Architecture;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -16,11 +17,16 @@ public class DriverFactory {
         if (driverLocal.get() == null) {
             WebDriver webDriver;
             String driverVersion = System.getProperty("chromeDriverVersion");
+            String arch = System.getProperty("chromeArchitecture", "X64");
 
             WebDriverManager wdm = WebDriverManager.chromedriver();
 
             if (driverVersion != null && !driverVersion.isEmpty()) {
                 wdm.driverVersion(driverVersion);
+            }
+
+            if (arch != null && !arch.isEmpty()) {
+                wdm.architecture(Architecture.valueOf(arch));
             }
 
             wdm.setup();
