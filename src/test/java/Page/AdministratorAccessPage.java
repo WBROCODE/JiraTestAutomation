@@ -1,8 +1,11 @@
 package Page;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+
+import java.util.List;
 
 public class AdministratorAccessPage extends BasePage{
     @FindBy(id = "login-form-authenticatePassword")
@@ -18,5 +21,14 @@ public class AdministratorAccessPage extends BasePage{
 
     public void clickConfirmBtn(){
         confirmBtn.click();
+    }
+
+    public void handleIfPresent(String password){
+        List<WebElement> list = driver.findElements(By.id("login-form-authenticatePassword"));
+        if(!list.isEmpty()){
+            wait.until(ExpectedConditions.visibilityOf(passwordInput));
+            passwordInput.sendKeys(password);
+            confirmBtn.click();
+        }
     }
 }

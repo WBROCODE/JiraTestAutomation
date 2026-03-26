@@ -5,6 +5,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 public class DriverFactory {
@@ -22,6 +24,9 @@ public class DriverFactory {
             options.addArguments("--no-sandbox");
             options.addArguments("--disable-dev-shm-usage");
             options.addArguments("--window-size=1920,1080");
+            Map<String, Object> prefs = new HashMap<>();
+            prefs.put("profile.password_manager_leak_detection", false);
+            options.setExperimentalOption("prefs", prefs);
             options.setAcceptInsecureCerts(true);
             webDriver = new ChromeDriver(options);
             webDriver.manage().timeouts().implicitlyWait(15, TimeUnit.SECONDS);

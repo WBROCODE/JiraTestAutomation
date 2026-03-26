@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UserManagementPage extends BasePage{
+    @FindBy(xpath = "//h2[normalize-space()='Users']")
+    private WebElement header;
     @FindBy(id = "user-filter-userSearchFilter")
     private WebElement Search;
     @FindBy(id = "user-filter-user-filter-active")
@@ -21,10 +23,15 @@ public class UserManagementPage extends BasePage{
     @FindBy(id = "user-filter-group-field")
     private WebElement Group;
 
-
     public void navigateTo(){
         String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
         driver.get(baseUrl+"/secure/admin/user/UserBrowser.jspa");
+    }
+
+    public boolean isUserExist(String username) {
+        wait.until(ExpectedConditions.visibilityOf(header));
+        String xpath = "//table[@id='user_browser_table']//span[normalize-space()='" + username + "']";
+        return !driver.findElements(By.xpath(xpath)).isEmpty();
     }
 
     public void searchUserByStatus(String username, String status) {
