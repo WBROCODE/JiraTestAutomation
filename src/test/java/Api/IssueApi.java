@@ -16,6 +16,14 @@ public class IssueApi extends BaseApi{
                                 String summary,
                                 String issueType,
                                 String currentUser, String currentPass) {
+        return createIssue(projectKey, summary, issueType, null, currentUser, currentPass);
+    }
+
+    public Response createIssue(String projectKey,
+                                String summary,
+                                String issueType,
+                                String priority,
+                                String currentUser, String currentPass) {
 
         Map<String, Object> project = new HashMap<>();
         project.put("key", projectKey);
@@ -27,6 +35,12 @@ public class IssueApi extends BaseApi{
         fields.put("project", project);
         fields.put("summary", summary);
         fields.put("issuetype", issueTypeMap);
+
+        if (priority != null && !priority.trim().isEmpty()) {
+            Map<String, Object> priorityMap = new HashMap<>();
+            priorityMap.put("name", priority);
+            fields.put("priority", priorityMap);
+        }
 
         Map<String, Object> body = new HashMap<>();
         body.put("fields", fields);
