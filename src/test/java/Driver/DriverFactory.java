@@ -54,8 +54,10 @@ public class DriverFactory {
                 if (os.contains("mac") || os.contains("win")) {
                     wdm.setup();
                 } else {
-                    // these are typical paths for the drivers
-                    // you need to go into your linux container and verify if they are there.
+                    // your docker image must have correct versions of drivers installed for the following code to work.
+                    // choose the correct driver depending on your mac architecture.
+                    // the following paths are typical paths for the drivers in a Docker container
+                    // but verify if these paths don't work for you.
                     System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
                     options.setBinary("/usr/bin/chromium");
                 }
