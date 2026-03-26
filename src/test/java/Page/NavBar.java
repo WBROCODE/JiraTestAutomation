@@ -9,7 +9,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.util.HashMap;
 import java.util.Map;
 
-public class NavBar {
+public class NavBar extends BasePage {
     private final WebDriverWait wait;
 
     private final By modalBlanket = By.cssSelector("div.aui-blanket");
