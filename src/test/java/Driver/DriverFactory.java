@@ -19,7 +19,7 @@ public class DriverFactory {
             WebDriver webDriver;
             // Optional system properties allow CI or local runs to pin a specific driver build.
             String driverVersion = System.getProperty("chromeDriverVersion");
-            String arch = System.getProperty("chromeArchitecture");
+//            String arch = System.getProperty("chromeArchitecture");
             // for mac user, don't set this
             // set this in the jenkins steps.
 
@@ -36,9 +36,9 @@ public class DriverFactory {
                 wdm.driverVersion(driverVersion);
             }
 
-            if (arch != null && !arch.isEmpty()) {
-                wdm.architecture(Architecture.valueOf(arch));
-            }
+//            if (arch != null && !arch.isEmpty()) {
+//                wdm.architecture(Architecture.valueOf(arch));
+//            }
             ChromeOptions options = new ChromeOptions();
 
             // Use WebDriverManager for local (Mac/Windows), and fixed path for Jenkins/Linux
@@ -49,7 +49,7 @@ public class DriverFactory {
 
             // run this block when defaultDrive is exactly the string "true"
             // if you want to use WebDriverManager, you must set this in build step in Jenkins
-
+            wdm.setup();
             if(!defaultDrive.equals("true")) {
                 if (os.contains("mac") || os.contains("win")) {
                     wdm.setup();
