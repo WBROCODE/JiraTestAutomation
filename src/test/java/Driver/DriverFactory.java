@@ -20,6 +20,10 @@ public class DriverFactory {
             // Optional system properties allow CI or local runs to pin a specific driver build.
             String driverVersion = System.getProperty("chromeDriverVersion");
             String arch = System.getProperty("chromeArchitecture");
+            // for mac user, don't set this
+            // set this in the jenkins steps.
+
+            String defaultDrive = System.getProperty("defaultDriver");
             System.out.println(driverVersion + " chrome driver version");
             WebDriverManager wdm = WebDriverManager.chromedriver();
 
@@ -32,13 +36,31 @@ public class DriverFactory {
                 wdm.driverVersion(driverVersion);
             }
 
-            Architecture resolvedArchitecture = resolveArchitecture(arch);
-            if (resolvedArchitecture != null) {
-                wdm.architecture(resolvedArchitecture);
+            if (arch != null && !arch.isEmpty()) {
+                wdm.architecture(Architecture.valueOf(arch));
+            }
+            ChromeOptions options = new ChromeOptions();
+
+            // Use WebDriverManager for local (Mac/Windows), and fixed path for Jenkins/Linux
+            String os = System.getProperty("os.name").toLowerCase();
+            if (defaultDrive == null){
+                defaultDrive = "false";
             }
 
-            wdm.setup();
-            ChromeOptions options = new ChromeOptions();
+            // run this block when defaultDrive is exactly the string "true"
+            // if you want to use WebDriverManager, you must set this in build step in Jenkins
+
+            if(!defaultDrive.equals("true")) {
+                if (os.contains("mac") || os.contains("win")) {
+                    wdm.setup();
+                } else {
+                    // these are typical paths for the drivers
+                    // you need to go into your linux container and verify if they are there.
+                    System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
+                    options.setBinary("/usr/bin/chromium");
+                }
+            }
+
             // Shared headless browser configuration for deterministic test runs.
             options.addArguments("--headless=new");
             options.addArguments("--disable-gpu");
@@ -63,19 +85,5 @@ public class DriverFactory {
             driverLocal.get().quit();
             driverLocal.remove();
         }
-    }
-
-    private static Architecture resolveArchitecture(String arch) {
-        if (arch != null && !arch.isEmpty()) {
-            return Architecture.valueOf(arch.trim().toUpperCase(Locale.ROOT));
-        }
-        //System.getProperty("os.arch") is provided by the JVM automatically from the machine/container you run on.
-        //The JVM inside the Linux container sees the container’s CPU architecture as exposed by the host/runtime, and os.arch reflects that.
-        String osArch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
-        if (osArch.contains("aarch64") || osArch.contains("arm64")) {
-            return Architecture.ARM64;
-        }
-
-        return null;
     }
 }
