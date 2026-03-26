@@ -19,7 +19,7 @@ public class DriverFactory {
             String driverVersion = System.getProperty("chromeDriverVersion");
             String arch = System.getProperty("chromeArchitecture");
             String defaultDrive = System.getProperty("defaultDriver");
-
+            System.out.println(driverVersion + " chrome driver version");
             WebDriverManager wdm = WebDriverManager.chromedriver();
 
             if (driverVersion != null && !driverVersion.isEmpty()) {
@@ -34,12 +34,16 @@ public class DriverFactory {
             String os = System.getProperty("os.name").toLowerCase();
             ChromeOptions options = new ChromeOptions();
             // Use WebDriverManager for local (Mac/Windows), and fixed path for Jenkins/Linux
-            if (os.contains("mac") || os.contains("win") || defaultDrive.equals("true")) {
-                WebDriverManager.chromedriver().setup();
-            } else {
-                System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
-                options.setBinary("/usr/bin/chromium");
+
+            if(!defaultDrive.equals("true")) {
+                if (os.contains("mac") || os.contains("win")) {
+                    WebDriverManager.chromedriver().setup();
+                } else {
+                    System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
+                    options.setBinary("/usr/bin/chromium");
+                }
             }
+
             options.addArguments("--headless=new");
             options.addArguments("--disable-gpu");
             options.addArguments("--no-sandbox");
