@@ -2,6 +2,7 @@ package Page;
 
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class CreatUserPage extends BasePage{
     @FindBy(id = "user-create-email")
@@ -16,6 +17,7 @@ public class CreatUserPage extends BasePage{
     private WebElement Submit;
 
     public void enterDetail(String username, String email, String password) {
+        wait.until(ExpectedConditions.visibilityOf(Email));
         Email.sendKeys(email);
         Name.sendKeys(username);
         Username.sendKeys(username);

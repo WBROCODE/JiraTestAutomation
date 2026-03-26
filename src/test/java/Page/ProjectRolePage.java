@@ -6,6 +6,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class ProjectRolePage extends BasePage{
+    private AdministratorAccessPage administratorAccessPage = new AdministratorAccessPage();
+
     @FindBy(xpath = "//h3[normalize-space()='Project Role Browser']")
     private WebElement header;
 
@@ -44,9 +46,7 @@ public class ProjectRolePage extends BasePage{
     public void getPage(){
         String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
         driver.get(baseUrl + "/secure/project/ViewProjectRoles.jspa");
-        wait.until(ExpectedConditions.visibilityOf(passwordInput));
-        passwordInput.sendKeys("test");
-        confirmBtn.click();
+        administratorAccessPage.handleIfPresent("test");
     }
 
     public boolean isRolePresent(String roleName){

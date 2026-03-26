@@ -1,5 +1,6 @@
 package StepDef;
 
+import Driver.DriverFactory;
 import Page.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -15,14 +16,15 @@ public class ProjectRoleStep {
     private final AdministrationPage administrationPage = new AdministrationPage();
     private final ProjectRolePage projectRolePage = new ProjectRolePage();
     private final UsersAndRolesPage usersAndRolesPage = new UsersAndRolesPage();
+    private final UserManagementPage userManagementPage = new UserManagementPage();
+    private final CreatUserPage creatUserPage = new CreatUserPage();
 
     // ----- Create project roles -----
-    @Given("I am on the Project Roles page using password {string} to get passed the web sudo")
-    public void navigateProjectRolesPage(String password){
+    @Given("I am on the Project Roles page")
+    public void navigateProjectRolesPage(){
         loggedinDashboardPage.clickAdminBtn();
         loggedinDashboardPage.clickAdminSystemBtn();
-        administratorAccessPage.setPasswordInput(password);
-        administratorAccessPage.clickConfirmBtn();
+        administratorAccessPage.handleIfPresent("test");
         administrationPage.accessProjectRolesPage();
     }
 
@@ -49,6 +51,17 @@ public class ProjectRoleStep {
         if (!projectRolePage.isRolePresent(roleName)) {
             projectRolePage.setNameInput(roleName);
             projectRolePage.clickAddRoleButton();
+        }
+    }
+
+    @And("the user {string} exists")
+    public void ensureUserExists(String name){
+        userManagementPage.navigateTo();
+        if(!userManagementPage.isUserExist(name)){
+            String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
+            DriverFactory.getDriver().get(baseUrl+"/secure/admin/user/AddUser!default.jspa");
+            creatUserPage.enterDetail(name, name + "@gmail.com", name);
+            creatUserPage.submit();
         }
     }
 
@@ -79,7 +92,32 @@ public class ProjectRoleStep {
 
     @Then("I should see the user {string} with role {string} in the users and roles table")
     public void viewUserAndRoleTable(String name, String role){
-        assertEquals(usersAndRolesPage.getNameFromTable(), name);
-        assertEquals(usersAndRolesPage.getRoleFromTable(), role);
+        assertTrue(usersAndRolesPage.isUserWithRolePresent(name, role));
+    }
+
+    // ----- Filter users based on their roles -----
+    @And("the user {string} with role {string} is in the users and roles tables")
+    public void ensureUserAndRoleInTable(String name, String role){
+        if(!usersAndRolesPage.isUserWithRolePresent(name, role)){
+            usersAndRolesPage.clickAddUserToRoleBtn();
+            usersAndRolesPage.setName("t", name);
+            usersAndRolesPage.setRole(role);
+            usersAndRolesPage.clickAddBtn();
+        }
+    }
+
+    @When("I click on the Roles drop down menu")
+    public void clickRolesDropDown(){
+        usersAndRolesPage.clickRolesDropBtn();
+    }
+
+    @And("select the role {string} I want to filter")
+    public void selectRoleFilter(String role){
+        usersAndRolesPage.selectFilterRole(role);
+    }
+
+    @Then("I should see the user {string} in the users and roles table")
+    public void usersAndRolesTableView(String name){
+        assertEquals(usersAndRolesPage.getNameFromFilterResult(name), name);
     }
 }
