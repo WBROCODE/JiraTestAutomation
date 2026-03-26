@@ -60,4 +60,11 @@ public class NavBar {
         WebElement logout = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("log_out")));
         logout.click();
     }
+
+    // "My open issues" are shown after clicking the Issues in the Navbar.
+    public void clickMyOpenIssues(){
+        //a[@id="filter_lnk_my_lnk"]
+        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@id=\"filter_lnk_my_lnk\"]"))).click();
+    }
+
 }
