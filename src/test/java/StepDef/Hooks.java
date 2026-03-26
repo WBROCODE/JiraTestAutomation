@@ -182,4 +182,5 @@ public class Hooks {
 
         init.transitionIssue(context.get("r_issue_qa_task_resolved_sum_id").toString(),IssueTransition.RESOLVE_ISSUE,context.get("r_user_dev"),context.get("r_user_devpass"));
     }
+
 }
