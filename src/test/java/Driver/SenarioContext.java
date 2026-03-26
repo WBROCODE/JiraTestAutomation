@@ -53,7 +53,10 @@ public class SenarioContext {
     }
 
     private String readEnvValue(Map<String, String> envFileValues, String envName, String defaultValue) {
-        String value = envFileValues.get(envName);
+        String value = System.getenv(envName);
+        if (value == null || value.trim().isEmpty()) {
+            value = envFileValues.get(envName);
+        }
         if (value == null || value.trim().isEmpty()) {
             return defaultValue;
         }
