@@ -1,6 +1,7 @@
 package StepDef;
 
 import Driver.DriverFactory;
+import Driver.SenarioContext;
 import Page.DefaultDashboardPage;
 import Page.LoggedinDashboardPage;
 import Page.LoginPage;
@@ -12,9 +13,14 @@ import static org.testng.Assert.assertTrue;
 
 //This class was just an environment setup to check things were good before starting the project
 public class CreateUserStep {
-    private LoginPage loginPage = new LoginPage();
-    private DefaultDashboardPage defaultDashboardPage = new DefaultDashboardPage();
-    private LoggedinDashboardPage loggedinDashboardPage = new LoggedinDashboardPage();
+    private final SenarioContext context;
+    private final LoginPage loginPage = new LoginPage();
+    private final DefaultDashboardPage defaultDashboardPage = new DefaultDashboardPage();
+    private final LoggedinDashboardPage loggedinDashboardPage = new LoggedinDashboardPage();
+
+    public CreateUserStep(SenarioContext context) {
+        this.context = context;
+    }
 
     @Given("I visit the jira page")
     public void visitLogin(){
@@ -25,6 +31,26 @@ public class CreateUserStep {
     @When("I click on Log In button")
     public void clickLoginButton(){
         defaultDashboardPage.clickLoginBtn();
+    }
+
+    @And("I login as a {string} user")
+    public void login(String role) {
+        switch (role) {
+            case "admin":
+                loginPage.login(context.get("d_user"), context.get("d_pass"));
+                break;
+            case "team lead":
+                loginPage.login(context.get("r_user_lead"), context.get("r_user_leadpass"));
+                break;
+            case "developer":
+                loginPage.login(context.get("r_user_dev"), context.get("r_user_devpass"));
+                break;
+            case "qa":
+                loginPage.login(context.get("r_user_qa"), context.get("r_user_qapass"));
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown role: " + role);
+        }
     }
 
     @And("I login with username {string} and password {string}")
