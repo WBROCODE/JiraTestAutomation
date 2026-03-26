@@ -15,7 +15,15 @@ public class DriverFactory {
     public static WebDriver getDriver() {
         if (driverLocal.get() == null) {
             WebDriver webDriver;
-            WebDriverManager.chromedriver().setup();
+            String driverVersion = System.getProperty("chromeDriverVersion");
+
+            WebDriverManager wdm = WebDriverManager.chromedriver();
+
+            if (driverVersion != null && !driverVersion.isEmpty()) {
+                wdm.browserVersion(driverVersion);
+            }
+
+            wdm.setup();
             ChromeOptions options = new ChromeOptions();
             options.addArguments("--headless=new");
             options.addArguments("--disable-gpu");
