@@ -13,8 +13,10 @@ public class DriverFactory {
     public static WebDriver getDriver() {
         if (driverLocal.get() == null) {
             WebDriver webDriver;
-            WebDriverManager.chromedriver().setup();
+//            WebDriverManager.chromedriver().setup();
+            System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
             ChromeOptions options = new ChromeOptions();
+            options.setBinary("/usr/bin/chromium");
             options.addArguments("--headless=new");
             options.addArguments("--disable-gpu");
             options.addArguments("--no-sandbox");
