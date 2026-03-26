@@ -103,4 +103,23 @@ public class IssueApi extends BaseApi{
         return re;
     }
 
+    public Response assignIssue(String issueKey,
+                                String assigneeName,
+                                String currentUser,
+                                String currentPass) {
+
+        Map<String, Object> body = new HashMap<>();
+        body.put("name", assigneeName);
+
+        Response re = given(requestSpec)
+                .body(body)
+                .auth()
+                .preemptive()
+                .basic(currentUser, currentPass)
+                .pathParam("key", issueKey)
+                .when()
+                .put("/{key}/assignee");
+        return re;
+    }
+
 }
