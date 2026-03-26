@@ -179,7 +179,7 @@ public class ContextInitlizer {
                                 String permissionSchemeId,
                                 String currentUser,
                                 String currentPass,Boolean defaultPermession){
-        String timestamped_name = name+ (System.currentTimeMillis() % 1000);
+        String timestamped_name = name+ (System.currentTimeMillis() % 100000);
         Response re = Wapi.createWorkflowScheme(timestamped_name+"schema",currentUser,currentPass);
         System.out.println(re.asPrettyString());
         re.then().statusCode(201);
@@ -190,7 +190,7 @@ public class ContextInitlizer {
                         " permissionSchemeId " + permissionSchemeId +
                         " schema id " + workflowSchemeId
         );
-        String timestamped_key = key+ (System.currentTimeMillis() % 1000);
+        String timestamped_key = key+ (System.currentTimeMillis() % 100000);
         re = Prapi.createProject(timestamped_key,timestamped_name,lead,permissionSchemeId,
                 Integer.valueOf(workflowSchemeId).toString(),currentUser,currentPass,defaultPermession);
         System.out.println(re.asPrettyString());
