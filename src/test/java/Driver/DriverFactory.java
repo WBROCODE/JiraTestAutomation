@@ -18,6 +18,7 @@ public class DriverFactory {
             WebDriver webDriver;
             String driverVersion = System.getProperty("chromeDriverVersion");
             String arch = System.getProperty("chromeArchitecture");
+            String defaultDrive = System.getProperty("defaultDriver");
 
             WebDriverManager wdm = WebDriverManager.chromedriver();
 
@@ -33,7 +34,7 @@ public class DriverFactory {
             String os = System.getProperty("os.name").toLowerCase();
             ChromeOptions options = new ChromeOptions();
             // Use WebDriverManager for local (Mac/Windows), and fixed path for Jenkins/Linux
-            if (os.contains("mac") || os.contains("win")) {
+            if (os.contains("mac") || os.contains("win") || defaultDrive.equals("true")) {
                 WebDriverManager.chromedriver().setup();
             } else {
                 System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
