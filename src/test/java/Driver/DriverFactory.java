@@ -15,10 +15,15 @@ public class DriverFactory {
     public static WebDriver getDriver() {
         if (driverLocal.get() == null) {
             WebDriver webDriver;
-//            WebDriverManager.chromedriver().setup();
-            System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
+            String os = System.getProperty("os.name").toLowerCase();
             ChromeOptions options = new ChromeOptions();
-            options.setBinary("/usr/bin/chromium");
+            // Use WebDriverManager for local (Mac/Windows), and fixed path for Jenkins/Linux
+            if (os.contains("mac") || os.contains("win")) {
+                WebDriverManager.chromedriver().setup();
+            } else {
+                System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
+                options.setBinary("/usr/bin/chromium");
+            }
             options.addArguments("--headless=new");
             options.addArguments("--disable-gpu");
             options.addArguments("--no-sandbox");
