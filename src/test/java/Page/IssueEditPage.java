@@ -1,13 +1,13 @@
 package Page;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import static org.testng.AssertJUnit.assertTrue;
 
 public class IssueEditPage extends BasePage {
-
     public void clickLinkedIssues(){
         WebElement dropdown = wait.until(
                 ExpectedConditions.elementToBeClickable(By.xpath("//select[@id='issuelinks-linktype']"))
@@ -47,9 +47,11 @@ public class IssueEditPage extends BasePage {
         ).click();
     }
 
-    public void chooseTestUserAsAssignee(){
+    public void chooseAssignee(String username){
         wait.until(
-                ExpectedConditions.elementToBeClickable(By.xpath(" //ul[@id ='suggestions']//a[contains(text(),'test')]"))
+                ExpectedConditions.elementToBeClickable(
+                        By.xpath("//ul[@id ='suggestions']//a[contains(text(),'" + username + "')]")
+                )
         ).click();
     }
 
@@ -70,13 +72,31 @@ public class IssueEditPage extends BasePage {
     }
 
 
+    // type into the Assignee field.
+    //input[@id='assignee-field']
+
+    public void typeAssignee(String username){
+        WebElement assigneeInputBox = wait.until(
+                ExpectedConditions.elementToBeClickable(By.xpath(" //input[@id='assignee-field']"))
+        );
+        assigneeInputBox.click();
+        assigneeInputBox.sendKeys(Keys.BACK_SPACE);
+        assigneeInputBox.sendKeys(username);
+    }
 
 
-
-
-
-
-
-
-
+    // the item is only clickable through keyboard simulation.
+    // direct click() just don't work.
+    public void clickTheAssignee(String username){
+        By assigneeInputLocator = By.xpath(" //input[@id='assignee-field']");
+        String assigneeXpath = "//div[@id='assignee-suggestions']//a[contains(normalize-space(),'" + username + "')]";
+        By assigneeLocator = By.xpath(assigneeXpath);
+        WebElement assigneeInputBox = wait.until(
+                ExpectedConditions.elementToBeClickable(assigneeInputLocator)
+        );
+        wait.until(ExpectedConditions.visibilityOfElementLocated(assigneeLocator));
+        assigneeInputBox.click();
+        assigneeInputBox.sendKeys(Keys.ARROW_DOWN);
+        assigneeInputBox.sendKeys(Keys.ENTER);
+    }
 }

@@ -122,7 +122,6 @@ public class Hooks {
 
         init.initializeIssue(context.get("MOCK").toString(), "r_issue_teamlead_task_todo", "Task",context.get("r_user_lead"),context.get("r_user_leadpass"));
         init.initializeIssue(context.get("MOCK").toString(), "r_issue_dev_bug_todo_sum", "Bug",context.get("r_user_lead"),context.get("r_user_leadpass"));
-        init.initializeIssue(context.get("MOCK").toString(), "r_issue_dev_bug_todo_sum", "Bug",context.get("r_user_lead"),context.get("r_user_leadpass"));
         init.initializeIssue(context.get("MOCK").toString(), "r_issue_qa_task_resolved_sum", "Task",context.get("r_user_lead"),context.get("r_user_leadpass"));
 
         init.transitionIssue(context.get("r_issue_qa_task_resolved_sum_key").toString(),IssueTransition.RESOLVE_ISSUE,context.get("r_user_dev"),context.get("r_user_devpass"));

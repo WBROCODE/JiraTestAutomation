@@ -1,6 +1,7 @@
 package StepDef;
 
 import Driver.DriverFactory;
+import Driver.SenarioContext;
 import Page.IssueDetailPage;
 import Page.IssueEditPage;
 import Page.NavBar;
@@ -12,6 +13,11 @@ public class IssueEditStep {
     private final NavBar navBar = new NavBar(DriverFactory.getDriver());
     private final IssueEditPage issueEditPage = new IssueEditPage();
     private final IssueDetailPage issueDetailPage = new IssueDetailPage();
+    private final SenarioContext context;
+
+    public IssueEditStep(SenarioContext context) {
+        this.context = context;
+    }
 
     @And("I click the arrow to the right of the  Linked Issues input")
     public void clickTheArrowToTheRightOfTheLinkedIssuesInput() {
@@ -39,9 +45,14 @@ public class IssueEditStep {
         issueEditPage.clickAssigneeArrow();
     }
 
-    @And("choose the test user")
-    public void chooseTheTestUser() {
-        issueEditPage.chooseTestUserAsAssignee();
+    @And("I type {string} in the Assignee input box")
+    public void typeInTheAssigneeInputBox(String userKey) {
+        issueEditPage.typeAssignee(context.get(userKey));
+    }
+
+    @And("choose the {string} user")
+    public void chooseTheTestUser(String userKey) {
+        issueEditPage.clickTheAssignee(context.get(userKey));
     }
 
     @And("click update button")
@@ -53,6 +64,5 @@ public class IssueEditStep {
     public void verifyTheIssueIsUpdated() {
         issueEditPage.confirmUpdate();
     }
-
 
 }
