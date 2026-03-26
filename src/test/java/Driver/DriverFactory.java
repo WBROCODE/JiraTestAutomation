@@ -20,7 +20,6 @@ public class DriverFactory {
             // Optional system properties allow CI or local runs to pin a specific driver build.
             String driverVersion = System.getProperty("chromeDriverVersion");
             String arch = System.getProperty("chromeArchitecture");
-            String defaultDrive = System.getProperty("defaultDriver");
             System.out.println(driverVersion + " chrome driver version");
             WebDriverManager wdm = WebDriverManager.chromedriver();
 
@@ -33,9 +32,11 @@ public class DriverFactory {
                 wdm.driverVersion(driverVersion);
             }
 
-            if (arch != null && !arch.isEmpty()) {
-                wdm.architecture(Architecture.valueOf(arch.trim().toUpperCase(Locale.ROOT)));
+            Architecture resolvedArchitecture = resolveArchitecture(arch);
+            if (resolvedArchitecture != null) {
+                wdm.architecture(resolvedArchitecture);
             }
+
             wdm.setup();
             ChromeOptions options = new ChromeOptions();
             // Shared headless browser configuration for deterministic test runs.
@@ -62,5 +63,19 @@ public class DriverFactory {
             driverLocal.get().quit();
             driverLocal.remove();
         }
+    }
+
+    private static Architecture resolveArchitecture(String arch) {
+        if (arch != null && !arch.isEmpty()) {
+            return Architecture.valueOf(arch.trim().toUpperCase(Locale.ROOT));
+        }
+        //System.getProperty("os.arch") is provided by the JVM automatically from the machine/container you run on.
+        //The JVM inside the Linux container sees the container’s CPU architecture as exposed by the host/runtime, and os.arch reflects that.
+        String osArch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
+        if (osArch.contains("aarch64") || osArch.contains("arm64")) {
+            return Architecture.ARM64;
+        }
+
+        return null;
     }
 }
