@@ -46,6 +46,11 @@ public class userManagementStep {
                 context.set("c_pass",context.get("r_user_leadpass"));
                 break;
 
+            case "dev":
+                context.set("c_user",context.get("r_user_dev"));
+                context.set("c_pass",context.get("r_user_devpass"));
+                break;
+
             case "no_login":
                 context.set("c_user","WrongUser");
                 context.set("c_pass","WrongPass");
@@ -92,6 +97,9 @@ public class userManagementStep {
 
     @Then("I should see {string}")
     public void i_should_see(String expectedResult){
+        if (expectedResult.equals("none")){
+            return;
+        }
         WebDriverWait wait = new WebDriverWait(DriverFactory.getDriver(), 10L);
 
         WebElement element = wait.until(
