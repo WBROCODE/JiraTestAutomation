@@ -7,6 +7,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -33,11 +34,10 @@ public class DriverFactory {
             }
 
             if (arch != null && !arch.isEmpty()) {
-                wdm.architecture(Architecture.valueOf(arch));
+                wdm.architecture(Architecture.valueOf(arch.trim().toUpperCase(Locale.ROOT)));
             }
             wdm.setup();
             ChromeOptions options = new ChromeOptions();
-
             // Shared headless browser configuration for deterministic test runs.
             options.addArguments("--headless=new");
             options.addArguments("--disable-gpu");
