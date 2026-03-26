@@ -1,6 +1,7 @@
 package Page;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -14,13 +15,21 @@ public class BackLogPage extends BasePage{
     private final By SprintCreateButton = By.cssSelector(".ghx-add-sprint-button");
     private final By SprtinStartButton = By.cssSelector(".js-sprint-start");
     private final By IssueToBeDragged = By.cssSelector(".ghx-issue-content");
-    private final By SprintDropZone = By.cssSelector(".plan-inline-create-inside");
+    private final By SprintDropZone = By.cssSelector(".js-sprint-container");
+    private final By MenuLocator = By.cssSelector(".js-sprint-actions-trigger");
+    private final By CompleteOptionLocator = By.cssSelector("#gh-sprint-complete");
+    private final By confirmButtonLocator = By.cssSelector("#ghx-dialog-complete-sprint-button");
+
     public void createSprint(String sprintName) {
         driver.findElement(CreateButtonLocator).click();
         wait.until(ExpectedConditions.visibilityOfElementLocated(SprintNameLocator));
         driver.findElement(SprintNameLocator).clear();
         driver.findElement(SprintNameLocator).sendKeys(sprintName);
-        driver.findElement(SprintCreateButton).click();
+        driver.findElement(SprintNameLocator).sendKeys(Keys.TAB);
+        WebElement btn = wait.until(
+                ExpectedConditions.elementToBeClickable(SprintCreateButton)
+        );
+        btn.click();
     }
 
     public void activeSprint() {
@@ -84,5 +93,43 @@ public class BackLogPage extends BasePage{
 
             if (!handled) break;
         }
+    }
+
+    public void dragIssueToSprint(String issueSummary) {
+        WebElement issue = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//*[text()='" + issueSummary + "']")
+        ));
+        WebElement sprintArea = driver.findElement(SprintDropZone);
+        Actions actions = new Actions(driver);
+
+        actions.clickAndHold(issue)
+                .pause(Duration.ofMillis(300))
+                .moveToElement(sprintArea)
+                .pause(Duration.ofMillis(300))
+                .release()
+                .build()
+                .perform();
+    }
+
+    public void stopSprint() {
+
+        WebElement menu = wait.until(ExpectedConditions.elementToBeClickable(
+                MenuLocator
+        ));
+        menu.click();
+
+        WebElement completeOption = wait.until(ExpectedConditions.elementToBeClickable(
+                CompleteOptionLocator
+        ));
+        completeOption.click();
+
+        WebElement confirmButton = wait.until(ExpectedConditions.elementToBeClickable(
+                confirmButtonLocator
+        ));
+        confirmButton.click();
+
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(
+                confirmButtonLocator
+        ));
     }
 }

@@ -17,7 +17,7 @@ public class DriverFactory {
         if (driverLocal.get() == null) {
             WebDriver webDriver;
             String driverVersion = System.getProperty("chromeDriverVersion");
-            String arch = System.getProperty("chromeArchitecture", "X64");
+            String arch = System.getProperty("chromeArchitecture");
 
             WebDriverManager wdm = WebDriverManager.chromedriver();
 
