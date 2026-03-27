@@ -15,7 +15,7 @@ public class NavBarStep {
     private final DefaultDashboardPage defaultDashboardPage = new DefaultDashboardPage();
     private final LoginPage loginPage = new LoginPage();
     private final LoggedinDashboardPage loggedinDashboardPage = new LoggedinDashboardPage();
-
+    private final NavBar navBar = new NavBar(DriverFactory.getDriver());
     @Given("I'm logged in")
     public void i_m_logged_in() {
         String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
@@ -32,11 +32,17 @@ public class NavBarStep {
 
     @When("I click the navbar element {string}")
     public void i_click_the_navbar_element(String elementName) {
-        new NavBar(DriverFactory.getDriver()).clickNavbarElement(elementName);
+        navBar.clickNavbarElement(elementName);
     }
 
     @Then("the Jira page remains open")
     public void the_jira_page_remains_open() {
         Assert.assertFalse(DriverFactory.getDriver().getTitle().isEmpty());
     }
+
+    @And("I click on the My open issues from the pulldown menu")
+    public void clickMyOpenIssues(){
+        navBar.clickMyOpenIssues();
+    }
+
 }

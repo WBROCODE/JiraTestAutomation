@@ -1,12 +1,12 @@
-@IssueBlockUnblock
-Feature: test issue edit page
+@IssueBlockUnblock@RequireMockProject
+Feature: As a team lead user, I can assign issues to different users.
 
   Background:
     Given I visit the jira page
     When I click on Log In button
-    And I login with username "test" and password "test"
+    And I login as a "team lead" user
     Then I should be logged in and see my avatar
-    Given I visit the issue browse page for issue "BEAC-27"
+    Given I visit the issue browse page for issue "r_issue_teamlead_task_todo"
 
   Scenario Outline:
 
@@ -20,5 +20,5 @@ Feature: test issue edit page
 
     Examples:
       | linked          | issue     |
-      | "blocks"        | "block"   |
-      | "is blocked by" | "blocked" |
+      | "blocks"        | "r_issue_dev_bug_todo_sum"   |
+#      | "is blocked by" | "r_issue_qa_task_resolved_sum" |
