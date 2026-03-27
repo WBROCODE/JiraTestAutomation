@@ -9,7 +9,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.util.HashMap;
 import java.util.Map;
 
-public class NavBar extends BasePage {
+public class NavBar {
+    private final WebDriver driver;
     private final WebDriverWait wait;
 
     private final By modalBlanket = By.cssSelector("div.aui-blanket");
@@ -25,6 +26,7 @@ public class NavBar extends BasePage {
     private final Map<String, By> navbarLocators = new HashMap<>();
 
     public NavBar(WebDriver driver) {
+        this.driver = driver;
         this.wait = new WebDriverWait(driver, 15);
         navbarLocators.put("dashboards", dashboardsMenu);
         navbarLocators.put("projects", projectsMenu);
