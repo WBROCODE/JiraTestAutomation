@@ -1,4 +1,4 @@
 package Page;
 
-public class IssueMyOpenIssuesPage extends BasePage {
+public class IssueMyOpenIssuesPage {
 }
