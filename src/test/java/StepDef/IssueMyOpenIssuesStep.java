@@ -1,6 +1,6 @@
 package StepDef;
 
-public class IssueMyOpenIssuesStep extends BasicStep {
+public class IssueMyOpenIssuesStep {
 
 
 }
