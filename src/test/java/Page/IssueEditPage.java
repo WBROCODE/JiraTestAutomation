@@ -83,25 +83,20 @@ public class IssueEditPage extends BasePage {
 
 
     // type into the Assignee field.
-    //input[@id='assignee-field']
-
     public void typeAssignee(String username){
         dismissAssigneeBlockers();
         WebElement assigneeInputBox = wait.until(ExpectedConditions.elementToBeClickable(ASSIGNEE_INPUT));
+        // delete the current content in the inputbox
         assigneeInputBox.click();
-        assigneeInputBox.sendKeys(Keys.chord(Keys.COMMAND, "a"));
         assigneeInputBox.sendKeys(Keys.DELETE);
         assigneeInputBox.sendKeys(username);
-        wait.until(ExpectedConditions.attributeToBe(ASSIGNEE_INPUT, "value", username));
     }
 
-
-    // the item is only clickable through keyboard simulation.
-    // direct click() just don't work.
+    // most tricky part!
     public void clickTheAssignee(String username){
         String assigneeXpath = "//div[@id='assignee-suggestions']//a[contains(normalize-space(),'" + username + "')]";
         By assigneeLocator = By.xpath(assigneeXpath);
-        wait.until(ExpectedConditions.presenceOfElementLocated(assigneeLocator));
+        wait.until(ExpectedConditions.elementToBeClickable(assigneeLocator));
 
         for (int attempt = 0; attempt < 3; attempt++) {
             try {
@@ -114,17 +109,10 @@ public class IssueEditPage extends BasePage {
         }
 
         clickAssigneeSuggestion(assigneeLocator);
-        pauseForObservation(ASSIGNEE_SELECTION_PAUSE_MS);
     }
 
     private void clickAssigneeSuggestion(By assigneeLocator) {
-        WebElement assigneeSuggestion = wait.until(
-                ExpectedConditions.refreshed(ExpectedConditions.presenceOfElementLocated(assigneeLocator))
-        );
-        ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});",
-                assigneeSuggestion
-        );
+        WebElement assigneeSuggestion;
 
         try {
             assigneeSuggestion = wait.until(
