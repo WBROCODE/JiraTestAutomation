@@ -4,6 +4,7 @@ import Driver.SenarioContext;
 import Page.IssueDetailPage;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
 
 import static org.testng.Assert.assertEquals;
 
@@ -31,8 +32,4 @@ public class IssueDetailStep {
                 "Issue page should display the requested issue key");
     }
 
-    @And("I click edit")
-    public void clickEdit(){
-        issueDetailPage.clickEdit();
-    }
 }

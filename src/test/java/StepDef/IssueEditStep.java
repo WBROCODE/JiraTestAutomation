@@ -8,6 +8,8 @@ import Page.NavBar;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.testng.Assert;
 
 public class IssueEditStep {
     private final NavBar navBar = new NavBar(DriverFactory.getDriver());
@@ -52,7 +54,9 @@ public class IssueEditStep {
 
     @And("choose the {string} user")
     public void chooseTheTestUser(String userKey) {
-        issueEditPage.clickTheAssignee(context.get(userKey));
+        String assignee = context.get(userKey);
+        context.set("expected_assignee", assignee);
+        issueEditPage.clickTheAssignee(assignee);
     }
 
     @And("click update button")
@@ -63,6 +67,64 @@ public class IssueEditStep {
     @Then("verify the issue is updated.")
     public void verifyTheIssueIsUpdated() {
         issueEditPage.confirmUpdate();
+        String expectedAssignee = context.get("expected_assignee");
+        if (expectedAssignee != null) {
+            Assert.assertEquals(issueDetailPage.getDisplayedAssignee(), expectedAssignee,
+                    "Updated issue should show the selected assignee");
+        }
+    }
+
+    @And("I click edit")
+    public void clickEdit(){
+        issueDetailPage.clickEdit();
+    }
+
+    @When("I add a comment {string}")
+    public void addAComment(String comment) {
+        issueDetailPage.addComment(comment);
+        context.set("latest_comment_text", comment);
+    }
+
+    @And("I click edit comment {string}")
+    public void clickEditComment(String comment) {
+        issueDetailPage.clickEditComment(comment);
+    }
+
+    @And("I edit the comment {string} to {string}")
+    public void editTheCommentTo(String existingComment, String updatedComment) {
+        issueDetailPage.editComment(existingComment, updatedComment);
+        context.set("latest_comment_text", updatedComment);
+    }
+
+    @When("I edit the previous comment to {string}")
+    public void editThePreviousCommentTo(String updatedComment) {
+        String existingComment = context.get("latest_comment_text");
+        Assert.assertNotNull(existingComment, "No previous comment was stored in scenario context");
+        issueDetailPage.editComment(existingComment, updatedComment);
+        context.set("latest_comment_text", updatedComment);
+    }
+
+    @When("I delete the comment {string}")
+    public void deleteTheComment(String comment) {
+        issueDetailPage.deleteComment(comment);
+    }
+
+    @Then("I check {string} exists")
+    public void checkCommentExists(String comment) {
+        Assert.assertTrue(issueDetailPage.isCommentDisplayed(comment),
+                "Expected comment to be visible: " + comment);
+    }
+
+    @And("{string} doesn't exist.")
+    public void checkCommentDoesNotExist(String comment) {
+        Assert.assertTrue(issueDetailPage.isCommentNotDisplayed(comment),
+                "Expected comment to be absent: " + comment);
+    }
+
+    @And("I check {string} doesn't exist anymore")
+    public void checkCommentDoesNotExistAnymore(String comment) {
+        Assert.assertTrue(issueDetailPage.isCommentNotDisplayed(comment),
+                "Expected comment to be absent: " + comment);
     }
 
 }
