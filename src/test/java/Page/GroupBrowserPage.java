@@ -77,4 +77,9 @@ public class GroupBrowserPage extends BasePage {
                 "//a[contains(@href,'UserBrowser')]");
         click(countLink);
     }
+
+    public void searchFor(String groupKey) {
+        driver.findElement(By.xpath("//input[@name='nameFilter']")).sendKeys(groupKey);
+        driver.findElement(By.id("groups-filter-submit")).click();
+    }
 }
