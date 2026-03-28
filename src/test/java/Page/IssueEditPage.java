@@ -1,6 +1,8 @@
 package Page;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
@@ -9,9 +11,12 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import static org.testng.AssertJUnit.assertTrue;
 
 public class IssueEditPage extends BasePage {
-    private static final long PRE_CLICK_INSPECTION_PAUSE_MS = 30000;
+    private static final long PRE_ASSIGNEE_CLICK_PAUSE_MS = 30000;
+    private static final long ASSIGNEE_SELECTION_PAUSE_MS = 5000;
     private static final By ASSIGNEE_INPUT = By.xpath("//input[@id='assignee-field']");
     private static final By ASSIGNEE_DROPDOWN = By.xpath("//div[@id = 'assignee-single-select']/span");
+    private static final By GOT_IT_BUTTON = By.xpath("//button[contains(text(),'Got it')]");
+    private static final By CLOSE_BUTTON = By.xpath("//button[@class= 'aui-close-button']");
 
     public void clickLinkedIssues(){
         WebElement dropdown = wait.until(
@@ -81,6 +86,7 @@ public class IssueEditPage extends BasePage {
     //input[@id='assignee-field']
 
     public void typeAssignee(String username){
+        dismissAssigneeBlockers();
         WebElement assigneeInputBox = wait.until(ExpectedConditions.elementToBeClickable(ASSIGNEE_INPUT));
         assigneeInputBox.click();
         assigneeInputBox.sendKeys(Keys.chord(Keys.COMMAND, "a"));
@@ -99,22 +105,54 @@ public class IssueEditPage extends BasePage {
 
         for (int attempt = 0; attempt < 3; attempt++) {
             try {
-                WebElement assigneeSuggestion = wait.until(
-                        ExpectedConditions.elementToBeClickable(assigneeLocator)
-                );
-                assigneeSuggestion.click();
-                pauseForObservation(5000);
+                clickAssigneeSuggestion(assigneeLocator);
+                pauseForObservation(ASSIGNEE_SELECTION_PAUSE_MS);
                 return;
-            } catch (StaleElementReferenceException ignored) {
+            } catch (StaleElementReferenceException | ElementClickInterceptedException ignored) {
 
             }
         }
 
+        clickAssigneeSuggestion(assigneeLocator);
+        pauseForObservation(ASSIGNEE_SELECTION_PAUSE_MS);
+    }
+
+    private void clickAssigneeSuggestion(By assigneeLocator) {
         WebElement assigneeSuggestion = wait.until(
-                ExpectedConditions.refreshed(ExpectedConditions.elementToBeClickable(assigneeLocator))
+                ExpectedConditions.refreshed(ExpectedConditions.presenceOfElementLocated(assigneeLocator))
         );
-        assigneeSuggestion.click();
-        pauseForObservation(5000);
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});",
+                assigneeSuggestion
+        );
+
+        try {
+            assigneeSuggestion = wait.until(
+                    ExpectedConditions.refreshed(ExpectedConditions.presenceOfElementLocated(assigneeLocator))
+            );
+            assigneeSuggestion.click();
+        } catch (ElementClickInterceptedException e) {
+            dismissAssigneeBlockers();
+            assigneeSuggestion = wait.until(
+                    ExpectedConditions.refreshed(ExpectedConditions.presenceOfElementLocated(assigneeLocator))
+            );
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", assigneeSuggestion);
+        }
+    }
+
+    private void dismissAssigneeBlockers() {
+        clickIfVisible(GOT_IT_BUTTON);
+        clickIfVisible(CLOSE_BUTTON);
+    }
+
+    private void clickIfVisible(By locator) {
+        try {
+            WebElement element = driver.findElement(locator);
+            if (element.isDisplayed()) {
+                element.click();
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     private void pauseForObservation(long millis) {
