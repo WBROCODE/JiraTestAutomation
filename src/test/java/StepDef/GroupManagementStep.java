@@ -79,6 +79,9 @@ public class GroupManagementStep {
 
     @When("I click edit members for group {string}")
     public void clickEditMembers(String groupKey) {
+        WebDriver driver = DriverFactory.getDriver();
+        String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
+        driver.get(baseUrl + "/secure/admin/UserBrowser.jspa?group=" + actualGroupName);
         groupBrowserPage.clickEditMembers(actualGroupName);
     }
 

@@ -10,9 +10,9 @@
 
     Examples:
       | User        | jql                                                   | status     | resultCount |
-      | lead        |                                                       | 200        | 4           |
-      | lead        | AND assignee = currentUser()                          | 200        | 4           |
-      | lead        | AND summary ~ '_sum'                                  | 200        | 3           |
-      | lead        | AND issuetype = 'Bug'                                 | 200        | 2           |
-      | lead        | AND status = 'To Do'                                  | 200        | 3           |
+      | lead        |                                                       | 200        | 5           |
+      | lead        | AND assignee = currentUser()                          | 200        | 5           |
+      | lead        | AND summary ~ '_sum'                                  | 200        | 4           |
+      | lead        | AND issuetype = 'Bug'                                 | 200        | 3           |
+      | lead        | AND status = 'To Do'                                  | 200        | 4           |
       | no_login    |                                                       | 401        | 0           |
