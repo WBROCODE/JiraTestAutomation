@@ -98,10 +98,10 @@ public class IssueEditPage extends BasePage {
         By assigneeLocator = By.xpath(assigneeXpath);
         wait.until(ExpectedConditions.elementToBeClickable(assigneeLocator));
 
+        // the following loop is essential
         for (int attempt = 0; attempt < 3; attempt++) {
             try {
                 clickAssigneeSuggestion(assigneeLocator);
-                pauseForObservation(ASSIGNEE_SELECTION_PAUSE_MS);
                 return;
             } catch (StaleElementReferenceException | ElementClickInterceptedException ignored) {
 
@@ -113,19 +113,12 @@ public class IssueEditPage extends BasePage {
 
     private void clickAssigneeSuggestion(By assigneeLocator) {
         WebElement assigneeSuggestion;
+        // this refreshed condition is essential.
 
-        try {
-            assigneeSuggestion = wait.until(
-                    ExpectedConditions.refreshed(ExpectedConditions.presenceOfElementLocated(assigneeLocator))
-            );
-            assigneeSuggestion.click();
-        } catch (ElementClickInterceptedException e) {
-            dismissAssigneeBlockers();
-            assigneeSuggestion = wait.until(
-                    ExpectedConditions.refreshed(ExpectedConditions.presenceOfElementLocated(assigneeLocator))
-            );
-            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", assigneeSuggestion);
-        }
+        assigneeSuggestion = wait.until(
+                ExpectedConditions.refreshed(ExpectedConditions.presenceOfElementLocated(assigneeLocator))
+        );
+        assigneeSuggestion.click();
     }
 
     private void dismissAssigneeBlockers() {
