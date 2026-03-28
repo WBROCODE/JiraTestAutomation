@@ -1,8 +1,6 @@
 package Page;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.ElementClickInterceptedException;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
@@ -57,13 +55,6 @@ public class IssueEditPage extends BasePage {
         ).click();
     }
 
-    public void chooseAssignee(String username){
-        wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        By.xpath("//ul[@id ='suggestions']//a[contains(text(),'" + username + "')]")
-                )
-        ).click();
-    }
 
 
     // click the update button
@@ -84,6 +75,9 @@ public class IssueEditPage extends BasePage {
 
     // type into the Assignee field.
     public void typeAssignee(String username){
+        // remove the two dialogs in the upper right corner first.
+        // They seem to interfere the selection of the assignee from the suggestion pulldown table.
+
         dismissAssigneeBlockers();
         WebElement assigneeInputBox = wait.until(ExpectedConditions.elementToBeClickable(ASSIGNEE_INPUT));
         // delete the current content in the inputbox
@@ -98,50 +92,24 @@ public class IssueEditPage extends BasePage {
         By assigneeLocator = By.xpath(assigneeXpath);
         wait.until(ExpectedConditions.elementToBeClickable(assigneeLocator));
 
-        // the following loop is essential
+        // Even though refreshed returns the most fresh web element, it still can become stable between
+        // the return of the element and the click. that's why we need the loop to try several times.
         for (int attempt = 0; attempt < 3; attempt++) {
             try {
-                clickAssigneeSuggestion(assigneeLocator);
+                wait.until(
+                        ExpectedConditions.refreshed(ExpectedConditions.elementToBeClickable(assigneeLocator))
+                ).click();
                 return;
-            } catch (StaleElementReferenceException | ElementClickInterceptedException ignored) {
-
-            }
+            } catch (StaleElementReferenceException ignored) {}
         }
-
-        clickAssigneeSuggestion(assigneeLocator);
     }
 
-    private void clickAssigneeSuggestion(By assigneeLocator) {
-        WebElement assigneeSuggestion;
-        // this refreshed condition is essential.
-
-        assigneeSuggestion = wait.until(
-                ExpectedConditions.refreshed(ExpectedConditions.presenceOfElementLocated(assigneeLocator))
-        );
-        assigneeSuggestion.click();
-    }
 
     private void dismissAssigneeBlockers() {
-        clickIfVisible(GOT_IT_BUTTON);
-        clickIfVisible(CLOSE_BUTTON);
+        wait.until(ExpectedConditions.elementToBeClickable(GOT_IT_BUTTON)).click();
+        wait.until(ExpectedConditions.elementToBeClickable(CLOSE_BUTTON)).click();
     }
 
-    private void clickIfVisible(By locator) {
-        try {
-            WebElement element = driver.findElement(locator);
-            if (element.isDisplayed()) {
-                element.click();
-            }
-        } catch (Exception ignored) {
-        }
-    }
 
-    private void pauseForObservation(long millis) {
-        try {
-            Thread.sleep(millis);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException("Interrupted while waiting for assignee UI to stabilize", e);
-        }
-    }
+
 }
