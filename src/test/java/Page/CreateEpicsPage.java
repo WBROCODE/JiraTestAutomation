@@ -34,9 +34,14 @@ public class CreateEpicsPage extends BasePage {
                 .perform();
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(createEpicButtonLocator));
+
+        System.out.println("Hover done, checking + button...");
+        System.out.println("Create Epic buttons found: " + driver.findElements(createEpicButtonLocator).size());
     }
 
     public void clickCreateEpic() {
+        WebElement btn = wait.until(ExpectedConditions.visibilityOfElementLocated(createEpicButtonLocator));
+        System.out.println("Create Epic button displayed: " + btn.isDisplayed());
         WebElement createEpicButton = wait.until(
                 ExpectedConditions.elementToBeClickable(createEpicButtonLocator)
         );
