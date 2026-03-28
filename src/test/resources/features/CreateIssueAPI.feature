@@ -1,4 +1,4 @@
-@CreateIssueAPI@RequireMockProject
+@CreateIssueAPI@RequireMockProject@IssueAPI
 Feature: As a team lead user, I can create issues that belong to different epics and priorities in the backlog.
 
   Scenario:
