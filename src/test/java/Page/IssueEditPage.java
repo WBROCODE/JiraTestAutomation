@@ -99,4 +99,13 @@ public class IssueEditPage extends BasePage {
         assigneeInputBox.sendKeys(Keys.ARROW_DOWN);
         assigneeInputBox.sendKeys(Keys.ENTER);
     }
+
+    public void typeLinkedIssue(String linkedissue){
+        WebElement linkedissueInputBox = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.xpath("//textarea[@id='issuelinks-issues-textarea']"))
+        );
+        linkedissueInputBox.click();
+        linkedissueInputBox.sendKeys(linkedissue);
+        linkedissueInputBox.sendKeys(Keys.ENTER);
+    }
 }

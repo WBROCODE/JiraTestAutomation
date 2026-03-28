@@ -37,7 +37,7 @@ public class IssueEditStep {
 
     @And("select {string} issue from the pulldown menu.")
     public void selectIssue(String issue) {
-        issueEditPage.chooseIssue(issue);
+        issueEditPage.typeLinkedIssue(issue);
     }
 
     @And("I click the arrow to the right of the Assignee input")
