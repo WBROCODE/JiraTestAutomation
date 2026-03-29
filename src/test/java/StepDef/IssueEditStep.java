@@ -32,12 +32,6 @@ public class IssueEditStep {
         issueEditPage.clickLinkTypeByText(linkType);
     }
 
-    @And("I click the arrow to the right of the Issue input")
-    public void clickTheArrowToTheRightOfTheIssueInput() {
-        issueEditPage.clickTheArrowOnIssueField();
-    }
-
-
     @And("select {string} issue from the pulldown menu.")
     public void selectIssue(String issue) {
         String normalizedReference = issue.trim();
@@ -51,11 +45,6 @@ public class IssueEditStep {
 
         By locator = issueEditPage.constructIssueLocator(issueValue);
         issueEditPage.clickPulldownItem(locator);
-    }
-
-    @And("I click the arrow to the right of the Assignee input")
-    public void clickTheArrowToTheRightOfTheAssigneeInput() {
-        issueEditPage.clickAssigneeArrow();
     }
 
     @And("I type {string} in the Assignee input box")
@@ -95,9 +84,9 @@ public class IssueEditStep {
     public void iTypeInTheIssueSearchBox(String issueReference) {
         String normalizedReference = issueReference.trim();
         String issueValue = context.get(normalizedReference + "_key");
-        if (issueValue == null) {
-            issueValue = context.get(normalizedReference);
-        }
+//        if (issueValue == null) {
+//            issueValue = context.get(normalizedReference);
+//        }
         if (issueValue == null) {
             issueValue = normalizedReference;
         }
