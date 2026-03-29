@@ -9,8 +9,13 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import static org.testng.AssertJUnit.assertTrue;
 
 public class IssueEditPage extends BasePage {
+    private static final long PRE_ASSIGNEE_CLICK_PAUSE_MS = 30000;
+    private static final long ASSIGNEE_SELECTION_PAUSE_MS = 5000;
     private static final long ISSUE_SEARCH_PAUSE_MS = 0;
     private static final By ASSIGNEE_INPUT = By.xpath("//input[@id='assignee-field']");
+    private static final By ASSIGNEE_DROPDOWN = By.xpath("//div[@id = 'assignee-single-select']/span");
+    private static final By GOT_IT_BUTTON = By.xpath("//button[contains(text(),'Got it')]");
+    private static final By CLOSE_BUTTON = By.xpath("//button[@class= 'aui-close-button']");
     private static final By ISSUE_INPUT = By.xpath("//textarea[@id='issuelinks-issues-textarea']");
 
     // reusable dynamic path
@@ -79,6 +84,19 @@ public class IssueEditPage extends BasePage {
         assigneeInputBox.sendKeys(username);
     }
 
+    public void dismissDialogs() {
+        clickIfPresent(GOT_IT_BUTTON);
+        clickIfPresent(CLOSE_BUTTON);
+    }
+
+    private void clickIfPresent(By locator) {
+        try {
+            new WebDriverWait(driver, pop_wait_MS)
+                    .until(ExpectedConditions.elementToBeClickable(locator))
+                    .click();
+        } catch (TimeoutException ignored) {
+        }
+    }
 
     // only click the freshest element
     public void clickPulldownItem(By Locator){
