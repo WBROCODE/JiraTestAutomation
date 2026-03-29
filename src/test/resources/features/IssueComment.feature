@@ -1,4 +1,4 @@
-@IssueComment@RequireMockProject
+@IssueComment@RequireMockProject@Issue
 Feature: As a developer user, I can add, edit and reply to the comments of an issue
 
   Scenario:
