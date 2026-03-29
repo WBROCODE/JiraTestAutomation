@@ -52,6 +52,8 @@ public class IssueDetailPage extends BasePage {
 
     // click the edit button
     public void clickEdit(){
+        // first dismiss the dialogs
+        dismissDialogs();
         wait.until(ExpectedConditions.visibilityOfElementLocated(edit)).click();
     }
 

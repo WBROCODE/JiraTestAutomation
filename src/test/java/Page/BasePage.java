@@ -2,6 +2,7 @@ package Page;
 
 import Driver.DriverFactory;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -9,10 +10,29 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class BasePage {
+    private static final long pop_wait_MS = 5000;
     protected final WebDriver driver;
     protected final WebDriverWait wait;
 
     public final NavBar navBar;
+
+    private static final By GOT_IT_BUTTON = By.xpath("//button[contains(text(),'Got it')]");
+    private static final By CLOSE_BUTTON = By.xpath("//button[@class= 'aui-close-button']");
+
+    public void dismissDialogs() {
+        clickIfPresent(GOT_IT_BUTTON);
+        clickIfPresent(CLOSE_BUTTON);
+    }
+
+    private void clickIfPresent(By locator) {
+        try {
+            new WebDriverWait(driver, pop_wait_MS)
+                    .until(ExpectedConditions.elementToBeClickable(locator))
+                    .click();
+        } catch (TimeoutException ignored) {
+        }
+    }
+
 
     protected BasePage() {
         this.driver = DriverFactory.getDriver();
