@@ -85,16 +85,6 @@ public class IssueEditStep {
         context.set("latest_comment_text", comment);
     }
 
-    @And("I click edit comment {string}")
-    public void clickEditComment(String comment) {
-        issueDetailPage.clickEditComment(comment);
-    }
-
-    @And("I edit the comment {string} to {string}")
-    public void editTheCommentTo(String existingComment, String updatedComment) {
-        issueDetailPage.editComment(existingComment, updatedComment);
-        context.set("latest_comment_text", updatedComment);
-    }
 
     @When("I edit the previous comment to {string}")
     public void editThePreviousCommentTo(String updatedComment) {
