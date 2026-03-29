@@ -1,4 +1,4 @@
-@createEpics
+@createEpics@projectManagement
 Feature: Create Epics
 
   @RequireMockProject
