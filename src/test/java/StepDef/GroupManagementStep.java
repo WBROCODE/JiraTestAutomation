@@ -79,6 +79,7 @@ public class GroupManagementStep {
 
     @When("I click edit members for group {string}")
     public void clickEditMembers(String groupKey) {
+        groupBrowserPage.searchFor(groupKey);
         groupBrowserPage.clickEditMembers(actualGroupName);
     }
 

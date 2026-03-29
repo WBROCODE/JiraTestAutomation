@@ -48,7 +48,14 @@ public class ProjectRoleStep {
     @Given("the project role {string} exists")
     public void ensureProjectRoleExists(String roleName) {
         projectRolePage.getPage();
-        if (!projectRolePage.isRolePresent(roleName)) {
+        boolean found = false;
+        try {
+            found = projectRolePage.isRolePresent(roleName);
+        }
+        catch(Exception e){
+            System.out.println("Role does not exist try to create");
+        }
+        if (!found) {
             projectRolePage.setNameInput(roleName);
             projectRolePage.clickAddRoleButton();
         }

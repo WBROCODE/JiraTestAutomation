@@ -1,4 +1,4 @@
-@IssueBlockUnblock@RequireMockProject
+@IssueBlockUnblock@RequireMockProject@Issue
 Feature: As a team lead user, I can assign issues to different users.
 
   Background:

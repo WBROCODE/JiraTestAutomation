@@ -10,7 +10,8 @@ import org.testng.annotations.DataProvider;
 //         tags = "@roleApi", // role API test (POST /api/2/role)
 //         tags = "@projectRoleApi", // project role API test (POST/GET project role)
 //         tags = "@workflowManagement", // workflow UI test (create workflow, board columns, issue transitions)
-        tags = "@CreateIssue",
+//        tags = "@CreateIssue or @IssueAssign or @IssueBlockUnblock or @IssueListForDev or @IssueComment",
+        tags = "@CreateIssueApi or @IssueAssignApi or @IssueBlockUnblockApi or @IssueListForDevApi or @IssueCommentApi",
         plugin = {"pretty"}
 )
 public class TestRunner extends AbstractTestNGCucumberTests {

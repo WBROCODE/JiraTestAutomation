@@ -1,4 +1,4 @@
-@IssueAssignApi@RequireMockProject
+@IssueAssignApi@RequireMockProject@IssueAPI
 Feature: As a team lead user, I can assign issues to different users.
 
   Scenario:

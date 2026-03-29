@@ -1,4 +1,4 @@
-@IssueBlockUnblockApi@RequireMockProject
+@IssueBlockUnblockApi@RequireMockProject@IssueAPI
 Feature: As a team lead user, I can specify if the current issue is blocked by or is blocking other issues.
 
   Scenario Outline:
