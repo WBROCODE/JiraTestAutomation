@@ -74,12 +74,13 @@ public class GroupManagementStep {
         groupApi.createGroup(actualGroupName,
                 context.get("d_user"), context.get("d_pass"))
                 .then().statusCode(201);
+        context.set(groupKey,actualGroupName);
         System.out.println("Created test group: " + actualGroupName);
     }
 
     @When("I click edit members for group {string}")
     public void clickEditMembers(String groupKey) {
-        groupBrowserPage.searchFor(groupKey);
+        groupBrowserPage.searchFor(context.get("groupKey"));
         groupBrowserPage.clickEditMembers(actualGroupName);
     }
 
