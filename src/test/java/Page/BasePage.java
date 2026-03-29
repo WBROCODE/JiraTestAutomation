@@ -10,7 +10,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class BasePage {
-    private static final long pop_wait_MS = 5000;
+    private static final long pop_wait_MS = 2000;
     protected final WebDriver driver;
     protected final WebDriverWait wait;
 
