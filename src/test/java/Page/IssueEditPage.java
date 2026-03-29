@@ -35,7 +35,6 @@ public class IssueEditPage extends BasePage {
         );
         issueInputTextArea.sendKeys(issue);
         pauseForObservation(ISSUE_SEARCH_PAUSE_MS);
-
     }
 
     public void clickLinkTypeByText(String text) {

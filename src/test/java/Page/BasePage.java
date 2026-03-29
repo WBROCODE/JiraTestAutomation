@@ -9,13 +9,13 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
+
 public abstract class BasePage {
-    protected static final long pop_wait_MS = 500;
+    protected static final long POP_WAIT_MS = 2;
     protected final WebDriver driver;
     protected final WebDriverWait wait;
-
     public final NavBar navBar;
-
     private static final By GOT_IT_BUTTON = By.xpath("//button[contains(text(),'Got it')]");
     private static final By CLOSE_BUTTON = By.xpath("//button[@class= 'aui-close-button']");
 
@@ -26,7 +26,7 @@ public abstract class BasePage {
 
     private void clickIfPresent(By locator) {
         try {
-            new WebDriverWait(driver, pop_wait_MS)
+            new WebDriverWait(driver, POP_WAIT_MS)
                     .until(ExpectedConditions.elementToBeClickable(locator))
                     .click();
         } catch (TimeoutException ignored) {
@@ -36,7 +36,7 @@ public abstract class BasePage {
 
     protected BasePage() {
         this.driver = DriverFactory.getDriver();
-        this.wait = new WebDriverWait(driver, 30);
+        this.wait = new WebDriverWait(driver, 10);
         this.navBar = new NavBar(driver);
         PageFactory.initElements(driver, this);
     }

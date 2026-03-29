@@ -12,6 +12,8 @@ Feature: As a team lead user, I can specify if the current issue is blocked by o
   Scenario:
 
     When I click edit
+    And I close the two pop-up dialogs
+
     And I type "r_user_dev" in the Assignee input box
     And choose the "r_user_dev" user
     And click update button

@@ -85,9 +85,9 @@ public class IssueEditStep {
     public void iTypeInTheIssueSearchBox(String issueReference) {
         String normalizedReference = issueReference.trim();
         String issueValue = context.get(normalizedReference + "_key");
-//        if (issueValue == null) {
-//            issueValue = context.get(normalizedReference);
-//        }
+        if (issueValue == null) {
+            issueValue = context.get(normalizedReference);
+        }
         if (issueValue == null) {
             issueValue = normalizedReference;
         }
