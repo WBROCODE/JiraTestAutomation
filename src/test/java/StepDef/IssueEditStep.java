@@ -9,6 +9,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
 import org.testng.Assert;
 
 public class IssueEditStep {
@@ -39,7 +40,17 @@ public class IssueEditStep {
 
     @And("select {string} issue from the pulldown menu.")
     public void selectIssue(String issue) {
-        issueEditPage.chooseIssue(issue);
+        String normalizedReference = issue.trim();
+        String issueValue = context.get(normalizedReference + "_key");
+        if (issueValue == null) {
+            issueValue = context.get(normalizedReference);
+        }
+        if (issueValue == null) {
+            issueValue = normalizedReference;
+        }
+
+        By locator = issueEditPage.constructIssueLocator(issueValue);
+        issueEditPage.clickPulldownItem(locator);
     }
 
     @And("I click the arrow to the right of the Assignee input")
@@ -56,7 +67,8 @@ public class IssueEditStep {
     public void chooseTheTestUser(String userKey) {
         String assignee = context.get(userKey);
         context.set("expected_assignee", assignee);
-        issueEditPage.clickTheAssignee(assignee);
+        By locator = issueEditPage.constructAssigneeLocator(assignee);
+        issueEditPage.clickPulldownItem(locator);
     }
 
     @And("click update button")
@@ -79,6 +91,23 @@ public class IssueEditStep {
         issueDetailPage.clickEdit();
     }
 
+    @And("I type in the issue search box {string}")
+    public void iTypeInTheIssueSearchBox(String issueReference) {
+        String normalizedReference = issueReference.trim();
+        String issueValue = context.get(normalizedReference + "_key");
+        if (issueValue == null) {
+            issueValue = context.get(normalizedReference);
+        }
+        if (issueValue == null) {
+            issueValue = normalizedReference;
+        }
+        issueEditPage.searchIssue(issueValue);
+    }
+
+    @And("I close the two pop-up dialogs")
+    public void closePopUps(){
+        issueEditPage.dismissDialogs();
+    }
     @When("I add a comment {string}")
     public void addAComment(String comment) {
         issueDetailPage.addComment(comment);
