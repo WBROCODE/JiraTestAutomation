@@ -108,6 +108,7 @@ public class Hooks {
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "TRANSITION_ISSUES", context.get("r_role_lead_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "ADD_COMMENTS", context.get("r_role_dev_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "EDIT_OWN_COMMENTS", context.get("r_role_dev_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "DELETE_OWN_COMMENTS", context.get("r_role_dev_id").toString());
 
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "CLOSE_ISSUES", context.get("r_role_qa_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "RESOLVE_ISSUES", context.get("r_role_dev_id").toString());
@@ -165,6 +166,7 @@ public class Hooks {
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "TRANSITION_ISSUES", context.get("r_role_lead_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "ADD_COMMENTS", context.get("r_role_dev_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "EDIT_OWN_COMMENTS", context.get("r_role_dev_id").toString());
+        init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "DELETE_OWN_COMMENTS", context.get("r_role_dev_id").toString());
 
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "CLOSE_ISSUES", context.get("r_role_qa_id").toString());
         init.setPermissionScheme(context.get("r_schema_minmal_id").toString(), "RESOLVE_ISSUES", context.get("r_role_dev_id").toString());
