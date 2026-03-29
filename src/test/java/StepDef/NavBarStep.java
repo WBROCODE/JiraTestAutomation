@@ -16,6 +16,7 @@ public class NavBarStep {
     private final LoginPage loginPage = new LoginPage();
     private final LoggedinDashboardPage loggedinDashboardPage = new LoggedinDashboardPage();
     private final NavBar navBar = new NavBar(DriverFactory.getDriver());
+
     @Given("I'm logged in")
     public void i_m_logged_in() {
         String baseUrl = System.getProperty("baseUrl", "http://localhost:8080");
@@ -43,6 +44,11 @@ public class NavBarStep {
     @And("I click on the My open issues from the pulldown menu")
     public void clickMyOpenIssues(){
         navBar.clickMyOpenIssues();
+    }
+
+    @And("I click on Log out")
+    public void clickOnLogOut() {
+        navBar.logOut();
     }
 
 }
