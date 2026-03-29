@@ -24,6 +24,7 @@ public class IssueEditStep {
 
     @And("I click the arrow to the right of the  Linked Issues input")
     public void clickTheArrowToTheRightOfTheLinkedIssuesInput() {
+        issueEditPage.dismissDialogs();
         issueEditPage.clickLinkedIssues();
     }
 
@@ -93,10 +94,6 @@ public class IssueEditStep {
         issueEditPage.searchIssue(issueValue);
     }
 
-    @And("I close the two pop-up dialogs")
-    public void closePopUps(){
-        issueEditPage.dismissDialogs();
-    }
     @When("I add a comment {string}")
     public void addAComment(String comment) {
         issueDetailPage.addComment(comment);
