@@ -11,9 +11,15 @@ Feature: As a team lead user, I can assign issues to different users.
   Scenario Outline:
 
     When I click edit
+
+    And I close the two pop-up dialogs
+
     And I click the arrow to the right of the  Linked Issues input
     And select <linked> from the Linked Issues pulldown menu.
-    And I click the arrow to the right of the Issue input
+
+
+
+    And I type in the issue search box <issue>
     And select <issue> issue from the pulldown menu.
     And click update button
     Then verify the issue is updated.
@@ -21,4 +27,4 @@ Feature: As a team lead user, I can assign issues to different users.
     Examples:
       | linked          | issue     |
       | "blocks"        | "r_issue_dev_bug_todo_sum"   |
-#      | "is blocked by" | "r_issue_qa_task_resolved_sum" |
+      | "is blocked by" | "r_issue_qa_task_resolved_sum" |
