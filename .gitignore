@@ -68,3 +68,9 @@ build/
 
 # Local test credentials
 .env
+
+# Test artifacts
+screenshots/
+
+### Cursor ###
+.cursor/
